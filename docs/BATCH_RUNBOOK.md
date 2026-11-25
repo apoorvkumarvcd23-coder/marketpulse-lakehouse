@@ -32,8 +32,43 @@ defines microseconds from 1 January 2025; earlier spot archives use milliseconds
 The parser selects the explicit unit by archive date, checks date/minute bounds,
 OHLC/volume rules, finite DECIMAL(38,8) values, and exact archive member/checksum.
 Wrong units are rejected, not guessed. Duplicate identical keys are counted;
-conflicting duplicates reject the batch. Invalid rows fail closed at the first
-row with a source/row reason; broad row-level quarantine continues in December.
+conflicting duplicates reject the batch. Invalid rows are collected within the
+bounded archive, and the whole batch fails closed; valid rows are not salvaged.
+
+## Row quarantine
+
+After a checksum-verified archive is completely scanned, any invalid records
+produce `runs/<id>/quarantine.json` alongside `rejected.json` and the candidate
+raw archive. The audit identifies the fixed source URL, pair, UTC date, ZIP/CSV
+member, SHA-256 and explicit timestamp unit. Each rejection has a one-based CSV
+record number (not a physical line number), a reason code and a SHA-256 of its
+UTF-8 compact JSON parsed string-field list. It does not copy raw field values
+or exception text. Inspect the retained candidate source locally when needed.
+
+Reasons are `column_count`, `invalid_timestamp`, `invalid_interval`,
+`invalid_typed_candle`, `decimal_magnitude`, `decimal_precision` and
+`conflicting_duplicate`. Normalized identical duplicate values count as
+duplicates; conflicting values count as rejected records. Counts reconcile as
+`input_rows = valid_unique_rows + duplicate_rows + rejected_rows`;
+`published_rows` is always zero in a quarantine audit. At most 2,880 records
+are scanned, within the existing 1 MiB ZIP/2 MiB expanded CSV limits.
+
+Source reports retain checksum/validation status and row counts. A checksum
+failure reports `rejected` / `not_started` with null row counts: unverified
+bytes never reach CSV parsing. Invalid ZIP structure, CSV syntax, encoding or
+row-budget failures abort an incomplete scan and have no completed row audit.
+Their validation remains `not_completed`; an `unverified` checksum status means
+the archive validation did not return a completed result, not necessarily a
+digest mismatch. Earlier scanned rejects are not presented as complete counts.
+
+Processing stops at the first failed source archive; other source archives may
+remain unscanned. The audit covers that archive, not all requested files. Every
+archive must pass before the candidate database is loaded. The previous pointer,
+database, Parquet and reports remain unchanged even when the rejected archive
+also contains valid rows. Correct the source/checksum and rerun normally; there
+is no automatic promotion, partial-row import or retention job. The actual CLI
+walkthrough records checksum and four-record OHLC rejection evidence in its
+`integration.json`, with the existing trusted-byte and browser checks.
 
 ## Publication and recovery
 

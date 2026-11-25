@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "recorded_at_utc": "2026-11-25T10:38:18.065678+00:00",
+  "source_base": "740cf730ba3f19737386f3a526e260df38b1779f",
+  "scope": "XM02 bounded daily normalization and row quarantine; synthetic fixtures only",
+  "platform": "Windows",
+  "python": "3.12.13",
+  "checks": {
+    "pytest_passed": 225,
+    "new_quarantine_cases": 24,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "ruff_check": "passed",
+    "ruff_format": "55 files passed",
+    "doctor": "5/5 passed"
+  },
+  "integration": "Actual package CLI processes, dlt, DuckDB, Parquet, Streamlit and Chromium; no API/browser/data-service mocks",
+  "offline_replay": {
+    "explicit_units": [
+      "ms",
+      "us"
+    ],
+    "unique_keys_per_run": 9,
+    "replays": 2,
+    "previous_snapshot_bytes_preserved": true
+  },
+  "checksum_rejection": {
+    "symbol": "BTCUSDT",
+    "day": "2024-01-01",
+    "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+    "timestamp_unit": "ms",
+    "expected_minutes": 1440,
+    "checksum_status": "rejected",
+    "validation": "not_started",
+    "row_counts": null,
+    "sha256": "5753eeabf4200c202c2a31a13aff502a479e340475a7a5f7385f5d5a12ce72a5",
+    "bytes": 32
+  },
+  "row_quarantine": {
+    "format_version": 1,
+    "kind": "row_validation",
+    "source": {
+      "symbol": "BTCUSDT",
+      "day": "2024-01-01",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+      "archive": "BTCUSDT-1m-2024-01-01.zip",
+      "member": "BTCUSDT-1m-2024-01-01.csv",
+      "timestamp_unit": "ms",
+      "sha256": "cf1f2c87f1192192468da5c43ec05fea7424e7c16f4d962d829ff8037c0cfa2a"
+    },
+    "counts": {
+      "input_rows": 4,
+      "valid_unique_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 4,
+      "published_rows": 0
+    },
+    "fingerprint_basis": "SHA-256 of UTF-8 compact JSON parsed string-field list",
+    "rejections": [
+      {
+        "row": 1,
+        "reason": "invalid_typed_candle",
+        "fields_sha256": "ad1445c3d45c17f6f409ea444159a9e8edb5f3536129f77369fd4d8f75fbdae1"
+      },
+      {
+        "row": 2,
+        "reason": "invalid_typed_candle",
+        "fields_sha256": "bc64f575343c8691df723cc8dd71b1b300810d7d77c9f97acbb442e0bfd4e5c5"
+      },
+      {
+        "row": 3,
+        "reason": "invalid_typed_candle",
+        "fields_sha256": "fb2a296e8cf245f63ffd913f8b63f8782838760c15202f19da3b3b4a8d3f6258"
+      },
+      {
+        "row": 4,
+        "reason": "invalid_typed_candle",
+        "fields_sha256": "fb2a296e8cf245f63ffd913f8b63f8782838760c15202f19da3b3b4a8d3f6258"
+      }
+    ]
+  },
+  "two_rejections_preserve_pointer_and_every_trusted_file": true,
+  "browser": [
+    {
+      "state": "empty",
+      "screenshot": "empty.png",
+      "read_only_bytes_verified": false,
+      "sha256": "dea91beddc88dd6d80698d635f701fb47768735b1f5557dbbc2996dc2f09f160"
+    },
+    {
+      "state": "error",
+      "screenshot": "invalid-pointer.png",
+      "read_only_bytes_verified": false,
+      "sha256": "df9089362c6e0ec9ba18c3d4fdd5da6207cfcbec17c05f1c7f3c0a90cef5c6ce"
+    },
+    {
+      "state": "fixture",
+      "screenshot": "fixture-eth.png",
+      "read_only_bytes_verified": true,
+      "sha256": "a1961d3694a14c021ac52f6026967fd93e27bbdfc6428ca446fb73efd0bfb847"
+    }
+  ],
+  "month_planner_regression": {
+    "status": "passed",
+    "integration": "Actual installed Python package CLI subprocesses; no CLI/plan mocks",
+    "platform": "Windows",
+    "archive_count": 93,
+    "file_count": 186,
+    "planned_max_bytes": 97612800,
+    "manifest_sha256": "65eded0b53bf89acf020224743d4416700bcf7b1fc18bac373a8e66c8e8e8c08",
+    "repeatable_with_reordered_symbols": true,
+    "rejected_cases": {
+      "file_budget": true,
+      "byte_budget": true,
+      "range_limit": true,
+      "unsafe_symbol": true,
+      "canonical_date": true
+    },
+    "all_existing_data_bytes_and_file_set_unchanged": true,
+    "limits": "Offline planning only. Source existence/sizes, actual month ingestion, retry traffic and expanded/storage output are unverified."
+  },
+  "limits": "Complete verified archive audits only; whole batch rejects without partial load. Incomplete ZIP/CSV/encoding/limit scans have no complete row counts. No new public-source ingestion, month execution, dbt, automated retention, throughput or release claim.",
+  "reproduce": [
+    "uv sync --locked",
+    "uv run ruff check .",
+    "uv run ruff format --check .",
+    "uv run pytest -q",
+    "uv run marketpulse doctor",
+    "uv run python scripts/demo_plan.py --artifacts artifacts/month-plan",
+    "uv run python scripts/demo_batch.py --artifacts artifacts/clean-integration"
+  ]
+}

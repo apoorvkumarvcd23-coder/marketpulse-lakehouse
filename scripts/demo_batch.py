@@ -268,6 +268,12 @@ def demonstrate(out: Path, public_day: date | None) -> dict:
         success=False,
     )
     assert trusted_bytes(root) == before
+    checksum_rejection = json.loads(next((root / "runs").glob("*/rejected.json")).read_text())
+    checksum_source = checksum_rejection["sources"][0]
+    assert checksum_source["checksum_status"] == "rejected"
+    assert checksum_source["validation"] == "not_started"
+    assert checksum_source["row_counts"] is None
+    assert not list((root / "runs").glob("*/quarantine.json"))
     target.write_bytes(original)
     with ZipFile(target) as archive:
         text = archive.read(source.name[:-4] + ".csv").decode()
@@ -287,9 +293,31 @@ def demonstrate(out: Path, public_day: date | None) -> dict:
         success=False,
     )
     assert trusted_bytes(root) == before
+    quarantine = json.loads(next((root / "runs").glob("*/quarantine.json")).read_text())
+    assert quarantine["counts"] == {
+        "input_rows": 4,
+        "valid_unique_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 4,
+        "published_rows": 0,
+    }
+    assert quarantine["source"] == {
+        "symbol": source.symbol,
+        "day": str(source.day),
+        "url": source.url,
+        "archive": source.name,
+        "member": source.name[:-4] + ".csv",
+        "timestamp_unit": "ms",
+        "sha256": sha256_file(target),
+    }
+    assert [r["row"] for r in quarantine["rejections"]] == [1, 2, 3, 4]
+    assert all(r["reason"] == "invalid_typed_candle" for r in quarantine["rejections"])
+    assert all(set(r) == {"row", "reason", "fields_sha256"} for r in quarantine["rejections"])
     failures = {
         "bad_checksum": checksum_reason,
+        "checksum_source": checksum_source,
         "valid_checksum_bad_ohlc": row_reason,
+        "row_quarantine": quarantine,
         "pointer_and_all_trusted_snapshot_bytes_unchanged": True,
         "rejected_runs": len(list((root / "runs").glob("*/rejected.json"))),
     }

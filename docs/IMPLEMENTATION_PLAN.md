@@ -13,6 +13,19 @@ The fixed five-row sample alone is not the finished core target.
 
 ## Source-grounded starting point
 
+### Normalization and quarantine — XM02, 25 November 2026
+
+M03 format-boundary checks and M04 bounded daily quarantine now have explicit
+evidence: first/last minutes on 2024-12-31 and 2025-01-01 retain exact UTC and
+ms/us close precision; wrong units are rejected rather than guessed. Fully
+scanned verified archives collect fixed record reasons, source/field hashes and
+reconciled counts. Mixed valid/invalid archives publish nothing; checksum
+failures never parse rows. Incomplete structural/limit scans claim no complete
+counts. See [the operational contract](BATCH_RUNBOOK.md#row-quarantine),
+[claim ledger](CLAIM_EVIDENCE.md) and [native report](quarantine-native-2026-11-25.json).
+This extends daily processing; M07 dbt, M09 actual month execution/resource
+accounting, wider recovery/retention and full December acceptance remain open.
+
 ### Range planning — XM01, 21 November 2026
 
 `plan-range` now implements M02: 1–31 completed UTC days, one to three supported

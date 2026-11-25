@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import re
@@ -20,7 +21,12 @@ import duckdb
 
 from marketpulse.contracts import MarketCandle, MarketSymbol
 from marketpulse.ingestion.binance_sample import download_sample
-from marketpulse.ingestion.checksum import read_sha256_checksum, sha256_file, verify_sha256
+from marketpulse.ingestion.checksum import (
+    ChecksumError,
+    read_sha256_checksum,
+    sha256_file,
+    verify_sha256,
+)
 from marketpulse.ingestion.dlt_candles import load_bounded_candles
 
 ARCHIVE_LIMIT = 1024 * 1024
@@ -31,6 +37,22 @@ BASE_URL = "https://data.binance.vision/data/spot/daily/klines"
 
 class BatchError(ValueError):
     """A bounded batch could not be safely published."""
+
+
+class RowRejectionError(BatchError):
+    """Complete diagnostics for a checksum-verified, fully scanned archive."""
+
+    def __init__(self, audit: dict):
+        self.audit = audit
+        first = audit["rejections"][0]
+        super().__init__(
+            f"row {first['row']}: {first['reason']}; "
+            f"{audit['counts']['rejected_rows']} rejected records"
+        )
+
+
+class _InvalidRow(ValueError):
+    """Fixed reason code only; source values never enter diagnostics."""
 
 
 @dataclass(frozen=True)
@@ -77,6 +99,56 @@ def source_time(value: str, unit: str) -> datetime:
     )
 
 
+def _typed_row(row: list[str], source: Source, digest: str, run_id: str) -> MarketCandle:
+    if len(row) != 12:
+        raise _InvalidRow("column_count")
+    try:
+        start = source_time(row[0], source.unit)
+        end = source_time(row[6], source.unit)
+    except ValueError as exc:
+        raise _InvalidRow("invalid_timestamp") from exc
+    if (
+        start.date() != source.day
+        or start.second
+        or start.microsecond
+        or not start < end < start + timedelta(minutes=1)
+    ):
+        raise _InvalidRow("invalid_interval")
+    try:
+        candle = MarketCandle.model_validate(
+            {
+                "symbol": source.symbol,
+                "interval": "1m",
+                "open_time": start,
+                "close_time": end,
+                "open": row[1],
+                "high": row[2],
+                "low": row[3],
+                "close": row[4],
+                "volume": row[5],
+                "quote_volume": row[7],
+                "trade_count": int(row[8]),
+                "source_file": source.url,
+                "checksum": digest,
+                "ingestion_time": datetime.now(UTC),
+                "run_id": run_id,
+            }
+        )
+        for field in ("open", "high", "low", "close", "volume", "quote_volume"):
+            value = getattr(candle, field)
+            if value >= 10**30:
+                raise _InvalidRow("decimal_magnitude")
+            with localcontext() as context:
+                context.prec = 40
+                if value != value.quantize(Decimal("0.00000001")):
+                    raise _InvalidRow("decimal_precision")
+    except _InvalidRow:
+        raise
+    except (ValueError, ArithmeticError) as exc:
+        raise _InvalidRow("invalid_typed_candle") from exc
+    return candle
+
+
 def read_archive(path: Path, source: Source, run_id: str) -> tuple[list[MarketCandle], int]:
     published = read_sha256_checksum(
         path.with_name(path.name + ".CHECKSUM"), expected_filename=source.name
@@ -86,6 +158,8 @@ def read_archive(path: Path, source: Source, run_id: str) -> tuple[list[MarketCa
         raise BatchError("archive byte budget exceeded")
     unique: dict[datetime, MarketCandle] = {}
     duplicates = 0
+    rejections = []
+    input_rows = 0
     try:
         with ZipFile(path) as archive:
             members = archive.infolist()
@@ -95,57 +169,57 @@ def read_archive(path: Path, source: Source, run_id: str) -> tuple[list[MarketCa
             if member.file_size > EXPANDED_LIMIT or member.flag_bits & 1:
                 raise BatchError("expanded/encrypted archive is outside the budget")
             with archive.open(member) as raw, TextIOWrapper(raw, encoding="utf-8") as text:
-                for row_number, row in enumerate(csv.reader(text), start=1):
-                    if row_number > MAX_ROWS or len(row) != 12:
-                        raise BatchError(f"row {row_number}: row/column budget violated")
+                for row_number, row in enumerate(csv.reader(text, strict=True), start=1):
+                    if row_number > MAX_ROWS:
+                        raise BatchError(f"row {row_number}: row budget violated")
+                    input_rows += 1
                     try:
-                        start = source_time(row[0], source.unit)
-                        end = source_time(row[6], source.unit)
-                        if (
-                            start.date() != source.day
-                            or start.second
-                            or start.microsecond
-                            or not start < end < start + timedelta(minutes=1)
-                        ):
-                            raise BatchError("wrong date, minute alignment or candle interval")
-                        candle = MarketCandle.model_validate(
-                            {
-                                "symbol": source.symbol,
-                                "interval": "1m",
-                                "open_time": start,
-                                "close_time": end,
-                                "open": row[1],
-                                "high": row[2],
-                                "low": row[3],
-                                "close": row[4],
-                                "volume": row[5],
-                                "quote_volume": row[7],
-                                "trade_count": int(row[8]),
-                                "source_file": source.url,
-                                "checksum": digest,
-                                "ingestion_time": datetime.now(UTC),
-                                "run_id": run_id,
-                            }
+                        candle = _typed_row(row, source, digest, run_id)
+                        previous = unique.get(candle.open_time)
+                        if previous is not None:
+                            fields = {"ingestion_time", "run_id"}
+                            if previous.model_dump(exclude=fields) != candle.model_dump(
+                                exclude=fields
+                            ):
+                                raise _InvalidRow("conflicting_duplicate")
+                            duplicates += 1
+                        unique[candle.open_time] = candle
+                    except _InvalidRow as exc:
+                        fingerprint = hashlib.sha256(
+                            json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode(
+                                "utf-8"
+                            )
+                        ).hexdigest()
+                        rejections.append(
+                            {"row": row_number, "reason": str(exc), "fields_sha256": fingerprint}
                         )
-                        for field in ("open", "high", "low", "close", "volume", "quote_volume"):
-                            value = getattr(candle, field)
-                            if value >= 10**30:
-                                raise BatchError("decimal magnitude exceeds DECIMAL(38,8)")
-                            with localcontext() as context:
-                                context.prec = 40
-                                if value != value.quantize(Decimal("0.00000001")):
-                                    raise BatchError("decimal precision exceeds DECIMAL(38,8)")
-                    except (ValueError, ArithmeticError) as exc:
-                        raise BatchError(f"row {row_number}: invalid typed candle") from exc
-                    previous = unique.get(start)
-                    if previous is not None:
-                        fields = {"ingestion_time", "run_id"}
-                        if previous.model_dump(exclude=fields) != candle.model_dump(exclude=fields):
-                            raise BatchError(f"row {row_number}: conflicting duplicate key")
-                        duplicates += 1
-                    unique[start] = candle
     except (BadZipFile, UnicodeError, csv.Error, RuntimeError) as exc:
         raise BatchError("invalid ZIP/CSV encoding or integrity") from exc
+    if rejections:
+        raise RowRejectionError(
+            {
+                "format_version": 1,
+                "kind": "row_validation",
+                "source": {
+                    "symbol": source.symbol,
+                    "day": source.day.isoformat(),
+                    "url": source.url,
+                    "archive": source.name,
+                    "member": source.name[:-4] + ".csv",
+                    "timestamp_unit": source.unit,
+                    "sha256": digest,
+                },
+                "counts": {
+                    "input_rows": input_rows,
+                    "valid_unique_rows": len(unique),
+                    "duplicate_rows": duplicates,
+                    "rejected_rows": len(rejections),
+                    "published_rows": 0,
+                },
+                "fingerprint_basis": "SHA-256 of UTF-8 compact JSON parsed string-field list",
+                "rejections": rejections,
+            }
+        )
     if not unique:
         raise BatchError("empty archive")
     return sorted(unique.values(), key=lambda c: c.open_time), duplicates
@@ -250,6 +324,17 @@ def run_batch(
         try:
             all_candles: list[MarketCandle] = []
             for source in sources:
+                source_report = {
+                    **asdict(source),
+                    "day": source.day.isoformat(),
+                    "url": source.url,
+                    "timestamp_unit": source.unit,
+                    "expected_minutes": 1440,
+                    "checksum_status": "unverified",
+                    "validation": "not_completed",
+                    "row_counts": None,
+                }
+                report["sources"].append(source_report)
                 raw = (
                     stage
                     / "raw"
@@ -259,30 +344,48 @@ def run_batch(
                 )
                 raw.mkdir(parents=True)
                 target = raw / source.name
-                if fixture_dir is None:
-                    download_sample(target, url=source.url, max_bytes=ARCHIVE_LIMIT)
-                else:
-                    for suffix in ("", ".CHECKSUM"):
-                        shutil.copyfile(
-                            fixture_dir / (source.name + suffix), raw / (source.name + suffix)
-                        )
-                candles, duplicates = read_archive(target, source, run_id)
+                try:
+                    if fixture_dir is None:
+                        download_sample(target, url=source.url, max_bytes=ARCHIVE_LIMIT)
+                    else:
+                        for suffix in ("", ".CHECKSUM"):
+                            shutil.copyfile(
+                                fixture_dir / (source.name + suffix), raw / (source.name + suffix)
+                            )
+                    source_report.update(sha256=sha256_file(target), bytes=target.stat().st_size)
+                    candles, duplicates = read_archive(target, source, run_id)
+                except ChecksumError:
+                    source_report.update(checksum_status="rejected", validation="not_started")
+                    raise
+                except RowRejectionError as exc:
+                    source_report.update(
+                        checksum_status="verified",
+                        validation="row_rejected",
+                        row_counts=exc.audit["counts"],
+                    )
+                    (stage / "quarantine.json").write_text(
+                        json.dumps(exc.audit, indent=2) + "\n", encoding="utf-8"
+                    )
+                    report.update(
+                        quarantine_file="quarantine.json",
+                        rejected=exc.audit["counts"]["rejected_rows"],
+                    )
+                    raise
+                source_report.update(
+                    checksum_status="verified",
+                    validation="validated",
+                    accepted=len(candles),
+                    duplicates=duplicates,
+                    row_counts={
+                        "input_rows": len(candles) + duplicates,
+                        "valid_unique_rows": len(candles),
+                        "duplicate_rows": duplicates,
+                        "rejected_rows": 0,
+                    },
+                )
                 if fixture_dir is None and len(candles) != 1440:
                     raise BatchError("public-source day must contain all 1440 unique minutes")
                 all_candles.extend(candles)
-                report["sources"].append(
-                    {
-                        **asdict(source),
-                        "day": source.day.isoformat(),
-                        "url": source.url,
-                        "timestamp_unit": source.unit,
-                        "sha256": sha256_file(target),
-                        "bytes": target.stat().st_size,
-                        "accepted": len(candles),
-                        "duplicates": duplicates,
-                        "expected_minutes": 1440,
-                    }
-                )
             database = stage / "warehouse.duckdb"
             if previous:
                 shutil.copyfile(previous / "warehouse.duckdb", database)

@@ -16,6 +16,13 @@ building one coherent system rather than a collection of unrelated exercises.
 
 ## Current status
 
+**25 November: bounded row quarantine with source provenance.** A fully scanned,
+checksum-verified daily archive now reports every invalid CSV record, fixed
+reason codes, field fingerprints and reconciled valid/duplicate/rejected counts.
+Any rejected record rejects the entire batch and preserves the trusted snapshot.
+Checksum failures never enter CSV parsing. See [diagnostics and recovery](docs/BATCH_RUNBOOK.md#row-quarantine)
+and [native verification](docs/quarantine-native-2026-11-25.json).
+
 **21 November: budgeted month-range dry-run planning.** Enumerate up to 31
 completed UTC days for BTC/ETH/SOL, including ZIP and checksum URLs, safe relative
 paths and per-file payload caps. Both file and byte budgets are required.
