@@ -16,6 +16,14 @@ building one coherent system rather than a collection of unrelated exercises.
 
 ## Current status
 
+**1 December: partition-at-a-time Parquet export and full-row reconciliation.**
+Candidate snapshots now check physical schema, UTC partition values, unique keys
+and every exported typed value before publication. SQL exports one partition at
+a time with a configured DuckDB buffer budget. An offline 133,920-row/93-partition
+diagnostic complements the daily CLI and replay checks; it is synthetic export
+evidence, not actual month ingestion. See [the integrity contract](docs/BATCH_RUNBOOK.md#parquet-integrity)
+and [native observations](docs/parquet-native-2026-12-01.json).
+
 **25 November: bounded row quarantine with source provenance.** A fully scanned,
 checksum-verified daily archive now reports every invalid CSV record, fixed
 reason codes, field fingerprints and reconciled valid/duplicate/rejected counts.

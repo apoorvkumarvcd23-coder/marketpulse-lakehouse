@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "recorded_at_utc": "2026-11-30T19:11:12.791356+00:00",
+  "source_base": "16db9ea8731612d66eadc77202f395a04a518e41",
+  "scope": "XM03 partition-at-a-time export and physical Parquet/full-row integrity",
+  "platform": "Windows",
+  "python": "3.12.13",
+  "checks": {
+    "pytest_passed": 236,
+    "new_parquet_cases": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "ruff_check": "passed",
+    "ruff_format": "58 files passed",
+    "doctor": "5/5 passed",
+    "warnings": "Six existing Pandas deprecation warnings"
+  },
+  "baseline_gap": {
+    "source": "16db9ea8731612d66eadc77202f395a04a518e41",
+    "same_count_corrupt_export_published": true,
+    "warehouse_rows": 3,
+    "parquet_rows": 3,
+    "full_row_mismatch": true,
+    "limits": "Owned synthetic legacy reproduction only; current regression requires rejection and byte preservation"
+  },
+  "synthetic_history": {
+    "status": "passed",
+    "kind": "offline synthetic SQL history export",
+    "recorded_at_utc": "2026-11-30T19:09:47.161095+00:00",
+    "platform": "Windows",
+    "duckdb_version": "1.5.5",
+    "synthetic_days": 31,
+    "symbols": 3,
+    "audit": {
+      "rows": 133920,
+      "distinct_keys": 133920,
+      "partitions": 93,
+      "files": 93,
+      "schema_columns": 16,
+      "physical_partition_values_verified": true,
+      "full_row_multiset_reconciled": true,
+      "duckdb_memory_limit": "256MB",
+      "duckdb_threads": 1,
+      "historical_rows_fetched_into_python": 0
+    },
+    "elapsed_seconds": 5.392,
+    "python_tracemalloc_peak_bytes": 69652,
+    "python_peak_budget_bytes": 8388608,
+    "limits": "Tracemalloc excludes DuckDB/native allocations and source creation. 256MB is DuckDB's buffer setting, not an RSS/process cap. Single-run elapsed time is not a throughput benchmark. No source downloads, ingestion-month or dlt resource claim."
+  },
+  "daily_cli_replay": [
+    {
+      "unit": "ms",
+      "first": {
+        "rows": 9,
+        "distinct_keys": 9,
+        "partitions": 3,
+        "files": 3,
+        "schema_columns": 16,
+        "physical_partition_values_verified": true,
+        "full_row_multiset_reconciled": true,
+        "duckdb_memory_limit": "256MB",
+        "duckdb_threads": 1,
+        "historical_rows_fetched_into_python": 0
+      },
+      "replay": {
+        "rows": 9,
+        "distinct_keys": 9,
+        "partitions": 3,
+        "files": 3,
+        "schema_columns": 16,
+        "physical_partition_values_verified": true,
+        "full_row_multiset_reconciled": true,
+        "duckdb_memory_limit": "256MB",
+        "duckdb_threads": 1,
+        "historical_rows_fetched_into_python": 0
+      },
+      "old_snapshot_unchanged": true
+    },
+    {
+      "unit": "us",
+      "first": {
+        "rows": 9,
+        "distinct_keys": 9,
+        "partitions": 3,
+        "files": 3,
+        "schema_columns": 16,
+        "physical_partition_values_verified": true,
+        "full_row_multiset_reconciled": true,
+        "duckdb_memory_limit": "256MB",
+        "duckdb_threads": 1,
+        "historical_rows_fetched_into_python": 0
+      },
+      "replay": {
+        "rows": 9,
+        "distinct_keys": 9,
+        "partitions": 3,
+        "files": 3,
+        "schema_columns": 16,
+        "physical_partition_values_verified": true,
+        "full_row_multiset_reconciled": true,
+        "duckdb_memory_limit": "256MB",
+        "duckdb_threads": 1,
+        "historical_rows_fetched_into_python": 0
+      },
+      "old_snapshot_unchanged": true
+    }
+  ],
+  "prior_cli_regressions": {
+    "two_rejections_preserve_trusted_bytes": true,
+    "checksum_before_parse": true,
+    "quarantine_counts": {
+      "input_rows": 4,
+      "valid_unique_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 4,
+      "published_rows": 0
+    },
+    "month_plan_manifest_sha256": "65eded0b53bf89acf020224743d4416700bcf7b1fc18bac373a8e66c8e8e8c08"
+  },
+  "browser": [
+    {
+      "state": "empty",
+      "screenshot": "empty.png",
+      "read_only_bytes_verified": false,
+      "sha256": "dea91beddc88dd6d80698d635f701fb47768735b1f5557dbbc2996dc2f09f160"
+    },
+    {
+      "state": "error",
+      "screenshot": "invalid-pointer.png",
+      "read_only_bytes_verified": false,
+      "sha256": "df9089362c6e0ec9ba18c3d4fdd5da6207cfcbec17c05f1c7f3c0a90cef5c6ce"
+    },
+    {
+      "state": "fixture",
+      "screenshot": "fixture-eth.png",
+      "read_only_bytes_verified": true,
+      "sha256": "b9f7b1d2e3c8c6d0c674257c6b3c34e555035b9ef814994760a8ba218bb58d67"
+    }
+  ],
+  "source_hash_basis": "Git LF bytes; CRLF-to-LF normalization",
+  "source_files_sha256": {
+    "src/marketpulse/batch.py": "db69fc2c4a5599cbd9cc26f1fcbc56505b22ea88869801296882718121e3c9a8",
+    "src/marketpulse/parquet.py": "cba41c38a768ea2661030db4bd6469c725bcce60159b7e1108f3766c34a19dd4",
+    "tests/test_parquet.py": "bde3638fb940f6890eeb07764620060590b6a53d585dea2d6985ca8496be2cd2",
+    "scripts/demo_parquet.py": "b3a3995b01019e9d6bf682f3277acf3bf8438875d14381ef36915ef27a1ab7d4",
+    ".github/workflows/checks.yml": "b58cdedea6aeb5100a112d53660123a5460e9eccd6b8af2ab421bddbe3d9e2e7",
+    "uv.lock": "cfe9a1a761fe35e33471d40c5ba6ae5029acf5f6a25cefe7fc3d8a8ec62b3475"
+  },
+  "limits": "Synthetic SQL history is not an actual downloaded/ingested month. Python tracemalloc excludes native DuckDB/source-creation costs. DuckDB256MB is a buffer budget, not a process RSS cap. All historical partitions still re-export. No throughput, retention, cloud, dbt, broader recovery or v1 release claim."
+}

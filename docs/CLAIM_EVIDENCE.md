@@ -9,6 +9,7 @@
 | Idempotent bounded backfill without global-cursor skipping | `load_bounded_candles` | Later BTC then earlier ETH and corrected older key; two complete replay runs |
 | Trusted snapshot survives a failed update | `writer_lock`, `run_batch`, `current_snapshot` | Cross-process lock; failed checksum/rows/export preserve pointer and previous DB hash |
 | DuckDB and partitioned Parquet counts reconcile | `build_analytics`, `run_batch` | Real fixture round trip, reference OHLC/volume, old snapshot reads; public 4,320-key run/replay |
+| Partition-at-a-time export validates physical schema, UTC partition values, unique keys and full-row equality | `parquet.py`, `build_analytics`, `run_batch` | Eleven cases in `tests/test_parquet.py`, including same-count corruption with trusted-byte preservation; actual synthetic 31-day/93-partition diagnostic in `scripts/demo_parquet.py`; [contract and limits](BATCH_RUNBOOK.md#parquet-integrity) |
 | Read-only symbol/day view and historical/partial/error states | `dashboard.py` | Streamlit AppTest filters, empty/corrupt pointer; actual browser screenshot |
 
 Recorded public-source evidence is `public-run-2026-11-11.json`, with exact URLs,

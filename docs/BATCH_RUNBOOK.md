@@ -35,6 +35,46 @@ Wrong units are rejected, not guessed. Duplicate identical keys are counted;
 conflicting duplicates reject the batch. Invalid rows are collected within the
 bounded archive, and the whole batch fails closed; valid rows are not salvaged.
 
+## Parquet integrity
+
+Before publishing `current.json`, a candidate must pass `parquet.validate_export`:
+all sixteen physical column names/types (including DECIMAL(38,8) and zoned
+timestamps), canonical `symbol=<pair>/trade_date=<UTC-date>/part-00000.parquet`
+paths, agreement between physical partition values and UTC open dates, nonnull
+unique `(symbol, interval, open_time)` keys with interval `1m`, and two-way
+`EXCEPT ALL` equality across every typed column. Equal row counts alone do not
+establish integrity. Validation reads physical columns with Hive overriding
+disabled; normal dashboard consumers may still use Hive partition discovery.
+A mismatch or export failure leaves the trusted pointer and earlier snapshot
+bytes unchanged; the failed candidate is retained with `rejected.json`.
+
+Export selects just one next partition key into Python, then streams that
+partition's SQL result to a file, ordered by open time. Historical candles never
+become a Python list/DataFrame. Export and reconciliation use one DuckDB thread,
+a 256MB buffer setting and a task-owned temporary spill directory removed when
+the connection closes. This is a DuckDB buffer budget, not a hard process RSS
+limit; native allocations, the daily bounded parser/dlt load and source setup
+have separate costs. A resource failure rejects publication safely. Snapshot
+creation still copies the previous warehouse and re-exports all partitions:
+this is not incremental file reuse, zero-copy history or a total disk bound.
+Key selection and reconciliation can scan historical tables more than once.
+
+Reproduce the offline synthetic history diagnostic:
+
+```powershell
+uv run python scripts/demo_parquet.py --output artifacts/parquet-history.json
+```
+
+It generates 31 days of three-symbol minute rows directly in SQL, exports 133,920
+keys to 93 partitions and reconciles all values. Tracemalloc measures only Python
+allocations during export/reconciliation with an 8 MiB diagnostic ceiling; it
+excludes source creation and DuckDB/native buffers. Single-run timings are
+observations, not fair throughput benchmarks. [Native evidence](parquet-native-2026-12-01.json)
+records this run separately from the actual daily CLI/dlt/replay/browser checks.
+The synthetic diagnostic is repeated in clean CI and retained in its integration
+artifact. It does not prove actual month downloads, dlt month-scale memory,
+M09 resource gates, multi-writer recovery, retention or a complete v1 release.
+
 ## Row quarantine
 
 After a checksum-verified archive is completely scanned, any invalid records

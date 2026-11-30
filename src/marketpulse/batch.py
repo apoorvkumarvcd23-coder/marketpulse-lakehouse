@@ -14,6 +14,7 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, localcontext
 from io import TextIOWrapper
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
@@ -28,6 +29,7 @@ from marketpulse.ingestion.checksum import (
     verify_sha256,
 )
 from marketpulse.ingestion.dlt_candles import load_bounded_candles
+from marketpulse.parquet import configure, export_partitioned, validate_export
 
 ARCHIVE_LIMIT = 1024 * 1024
 EXPANDED_LIMIT = 2 * 1024 * 1024
@@ -271,8 +273,11 @@ def current_snapshot(root: Path) -> Path | None:
 
 
 def build_analytics(database: Path, parquet: Path) -> None:
-    with duckdb.connect(str(database)) as connection:
-        connection.execute("SET TimeZone = 'UTC'")
+    with (
+        TemporaryDirectory(prefix="marketpulse-export-") as spill,
+        duckdb.connect(str(database)) as connection,
+    ):
+        configure(connection, Path(spill))
         decimals = ", ".join(
             f"CAST({field} AS DECIMAL(38,8)) AS {field}"
             for field in ("open", "high", "low", "close", "volume", "quote_volume")
@@ -294,11 +299,7 @@ def build_analytics(database: Path, parquet: Path) -> None:
                    MIN(open_time) AS first_open_time, MAX(open_time) AS last_open_time
             FROM marketpulse_data.typed_candles GROUP BY symbol, trade_date
         """)
-        escaped = str(parquet).replace("'", "''")
-        connection.execute(f"""
-            COPY (SELECT * FROM marketpulse_data.typed_candles ORDER BY symbol, open_time)
-            TO '{escaped}' (FORMAT PARQUET, PARTITION_BY (symbol, trade_date))
-        """)
+        export_partitioned(connection, parquet)
 
 
 def run_batch(
@@ -391,22 +392,14 @@ def run_batch(
                 shutil.copyfile(previous / "warehouse.duckdb", database)
             load_bounded_candles(all_candles, database)
             build_analytics(database, stage / "parquet")
-            with duckdb.connect(str(database), read_only=True) as connection:
-                count, distinct = connection.execute("""
-                    SELECT COUNT(*), COUNT(DISTINCT (symbol, interval, open_time))
-                    FROM marketpulse_data.typed_candles
-                """).fetchone()
-                parquet_count = connection.execute(
-                    "SELECT COUNT(*) FROM read_parquet(?, hive_partitioning=true)",
-                    [str(stage / "parquet" / "**" / "*.parquet")],
-                ).fetchone()[0]
-            if count != distinct or count != parquet_count:
-                raise BatchError("warehouse/Parquet key counts do not reconcile")
+            with TemporaryDirectory(prefix="marketpulse-reconcile-") as spill:
+                audit = validate_export(database, stage / "parquet", Path(spill))
             report.update(
                 status="published",
-                stored_rows=count,
-                distinct_keys=distinct,
-                parquet_rows=parquet_count,
+                stored_rows=audit["rows"],
+                distinct_keys=audit["distinct_keys"],
+                parquet_rows=audit["rows"],
+                parquet_audit=audit,
                 rejected=0,
             )
             (stage / "report.json").write_text(json.dumps(report, indent=2) + "\n")

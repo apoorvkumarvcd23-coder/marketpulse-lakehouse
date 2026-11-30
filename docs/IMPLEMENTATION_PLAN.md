@@ -13,6 +13,19 @@ The fixed five-row sample alone is not the finished core target.
 
 ## Source-grounded starting point
 
+### Parquet integrity and bounded export - XM03, 1 December 2026
+
+M05 now exports a single symbol/UTC-date partition at a time and checks physical
+sixteen-column schema, partition identities, business keys and two-way full-row
+multiset equality before switching the trusted pointer. Eleven regression cases
+include equal-count corruption, misplaced/missing/duplicate/schema faults and
+unchanged trusted bytes. The synthetic 31-day diagnostic exports 133,920 rows
+to 93 partitions with no historical data-row fetch into Python; this is separate
+from actual month ingestion. DuckDB's 256MB buffer setting is not a process RSS
+limit. See [operations and limits](BATCH_RUNBOOK.md#parquet-integrity).
+M09 actual source-month/resource accounting and M10 broader concurrency/recovery
+remain open.
+
 ### Normalization and quarantine — XM02, 25 November 2026
 
 M03 format-boundary checks and M04 bounded daily quarantine now have explicit
