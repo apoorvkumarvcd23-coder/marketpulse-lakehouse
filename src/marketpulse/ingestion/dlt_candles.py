@@ -44,19 +44,37 @@ def load_incremental_candles(
 ) -> DltCandleLoad:
     """Merge new candle business keys into a local DuckDB destination.
 
-    dlt stores its own extraction cursor state beside the ignored local database.
-    Later runs skip candle rows older than the saved open_time cursor; the
-    business key is also configured as a merge key to make overlap safe.
+    Each symbol/interval resource has its own persistent open_time cursor.
+    Older rows in that partition remain excluded; use load_bounded_candles for
+    explicit backfills/corrections. All resources merge into the same table.
     """
     prepared_candles = tuple(candles)
     destination_path = Path(destination_path)
+    if not prepared_candles:
+        return DltCandleLoad(destination_path, 0, ())
     pipeline = dlt.pipeline(
         pipeline_name=DLT_PIPELINE_NAME,
         pipelines_dir=str(destination_path.parent / ".dlt"),
         destination=dlt.destinations.duckdb(str(destination_path)),
         dataset_name=DLT_DATASET_NAME,
     )
-    load_info = pipeline.run(incremental_candles(prepared_candles))
+    partitions: dict[tuple[str, str], list[MarketCandle]] = {}
+    for candle in prepared_candles:
+        key = (candle.symbol.value, candle.interval.value)
+        partitions.setdefault(key, []).append(candle)
+    resources = []
+    for (symbol, interval), rows in sorted(partitions.items()):
+        resource = incremental_candles(rows).with_name(
+            f"{DLT_TABLE_NAME}_{symbol.lower()}_{interval}"
+        )
+        # The decorated hint is mutable: each simultaneously bound resource
+        # needs a fresh Incremental instance as well as a separate state key.
+        resource.apply_hints(
+            table_name=DLT_TABLE_NAME,
+            incremental=dlt.sources.incremental("open_time"),
+        )
+        resources.append(resource)
+    load_info = pipeline.run(resources)
     return DltCandleLoad(
         destination_path=destination_path,
         submitted_rows=len(prepared_candles),

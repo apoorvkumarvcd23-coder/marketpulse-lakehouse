@@ -16,6 +16,15 @@ building one coherent system rather than a collection of unrelated exercises.
 
 ## Current status
 
+**5 December: independent forward cursors and verified bounded backfills.**
+The sample loader now scopes persistent cursors by symbol/interval; later BTC
+cannot suppress earlier ETH. Mixed resources share one merge table while owning
+separate incremental instances/state. The daily batch mode still explicitly merges
+older keys and corrections. Six separate incremental processes and six actual
+archive CLI runs verify overlap, older same-symbol data, correction/replay and
+unchanged previous snapshots. See [the policy](docs/BATCH_RUNBOOK.md#cursor-and-backfill-policy)
+and [native evidence](docs/backfill-native-2026-12-05.json).
+
 **1 December: partition-at-a-time Parquet export and full-row reconciliation.**
 Candidate snapshots now check physical schema, UTC partition values, unique keys
 and every exported typed value before publication. SQL exports one partition at

@@ -13,6 +13,18 @@ The fixed five-row sample alone is not the finished core target.
 
 ## Source-grounded starting point
 
+### Cursor isolation and bounded overlap - XM04, 5 December 2026
+
+M06 now has per-symbol/interval forward cursors in the sample loader, fresh
+incremental instances for simultaneous resources and one shared business-key
+merge table. Older rows/corrections use the existing explicit bounded daily
+mode. Five added real-dlt regressions and a separate-process/archive-CLI
+demonstration retain later BTC, earlier ETH, older BTC and corrected overlap
+without duplicates or changes to previous snapshot bytes. A legacy global cursor
+does not seed the new partition cursors; the first scoped load remerges submitted
+keys. See [policy and migration](BATCH_RUNBOOK.md#cursor-and-backfill-policy).
+This does not complete month resource accounting, dbt, multiwriter recovery or v1.
+
 ### Parquet integrity and bounded export - XM03, 1 December 2026
 
 M05 now exports a single symbol/UTC-date partition at a time and checks physical

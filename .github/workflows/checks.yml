@@ -17,6 +17,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest -q
       - run: uv run marketpulse doctor
+      - name: Actual persistent partition cursors and older corrected CLI backfills
+        run: uv run python scripts/demo_backfill.py --artifacts artifacts/backfill
       - name: Synthetic 31-day partition export and full-row reconciliation
         run: uv run python scripts/demo_parquet.py --output artifacts/parquet-history.json
       - name: Actual offline month-plan CLI and read-only data preservation
@@ -37,3 +39,4 @@ jobs:
             artifacts/clean-integration/*.png
             artifacts/month-plan/*.json
             artifacts/parquet-history.json
+            artifacts/backfill/backfill.json

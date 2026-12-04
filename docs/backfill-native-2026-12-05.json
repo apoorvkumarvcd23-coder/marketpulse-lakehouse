@@ -1,0 +1,1316 @@
+{
+  "status": "passed",
+  "recorded_at_utc": "2026-12-04T19:29:38.560971+00:00",
+  "source_base": "ad6edef5bd93861d924232dd0359cc4a145dd8fd",
+  "platform": "Windows",
+  "python": "3.12.13",
+  "dlt": "1.30.0",
+  "duckdb": "1.5.5",
+  "checks": {
+    "full_pytest": {
+      "tests": 241,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "final_scoped_pytest": {
+      "tests": 10,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "ruff_check": "passed",
+    "ruff_format": "59 files formatted",
+    "doctor": "5/5"
+  },
+  "baseline_reproduction": {
+    "source": "ad6edef5bd93861d924232dd0359cc4a145dd8fd",
+    "observed": "Later BTC1440/1441, then earlier ETH0/1 and same-time SOL1441 leaves3 keys instead of5; both ETH keys skipped. New regression failed on original code. Separate sibling-destination check already passed; no prior cross-destination failure claimed."
+  },
+  "source_sha256_git_lf": {
+    "src/marketpulse/ingestion/dlt_candles.py": "a8bd1d8b6c1db7153963ad9ef52872435fbfa3754ea7a5b05110bbc3e1f188bd",
+    "tests/test_dlt_candles.py": "5f80dcddc2823c4dae2a6fde1914e8be351a664976e34fb880ac1061166635b2",
+    "scripts/demo_backfill.py": "546ac3ed080c6df9f825f26ca34f151fc7db8412966b56e59fbe5876cc04c130",
+    ".github/workflows/checks.yml": "b624ecc5d73e2e04ca7b9c84b7eafb7b954f8074765f32f9ec30e68e814fc46b",
+    "uv.lock": "cfe9a1a761fe35e33471d40c5ba6ae5029acf5f6a25cefe7fc3d8a8ec62b3475",
+    "pyproject.toml": "47e555b912b9bc8857d63e877bd89fce9fc20a9685df931324dc7581c1b9af4e"
+  },
+  "backfill": {
+    "status": "passed",
+    "recorded_at_utc": "2026-12-04T19:26:22.983790+00:00",
+    "platform": "Windows",
+    "python": "3.12.13",
+    "execution": "Actual separate Python processes, dlt, DuckDB and daily archive CLI; no data-service mocks",
+    "incremental": [
+      {
+        "case": "later-btc",
+        "load": {
+          "submitted_rows": 2,
+          "load_ids": [
+            "1796412320.3649268"
+          ]
+        },
+        "rows": 2,
+        "distinct_keys": 2,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "060fd01a62e3cdb7f5ff33110b0d4667128897094294a492e06b603be8129221"
+      },
+      {
+        "case": "earlier-eth",
+        "load": {
+          "submitted_rows": 2,
+          "load_ids": [
+            "1796412325.308099"
+          ]
+        },
+        "rows": 4,
+        "distinct_keys": 4,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "659760caad422ecd80d8513bce9f3d65c8745c10e7cfa5b110cb09f04eb97a3c"
+      },
+      {
+        "case": "same-time-sol",
+        "load": {
+          "submitted_rows": 1,
+          "load_ids": [
+            "1796412330.2204933"
+          ]
+        },
+        "rows": 5,
+        "distinct_keys": 5,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "6b9a7e5515dc5f06a3bc473083ca13e1d8d41385d7cca6db1aae6a756121a3fc"
+      },
+      {
+        "case": "mixed-overlap",
+        "load": {
+          "submitted_rows": 6,
+          "load_ids": [
+            "1796412335.3972812"
+          ]
+        },
+        "rows": 8,
+        "distinct_keys": 8,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "01d0933efac8bc3b54ddec1517d531f1e60183bc781dc6407fd2c5ef20e2ce5d"
+      },
+      {
+        "case": "exact-replay",
+        "load": {
+          "submitted_rows": 3,
+          "load_ids": []
+        },
+        "rows": 8,
+        "distinct_keys": 8,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "01d0933efac8bc3b54ddec1517d531f1e60183bc781dc6407fd2c5ef20e2ce5d"
+      },
+      {
+        "case": "older-same-partition-needs-bounded-mode",
+        "load": {
+          "submitted_rows": 1,
+          "load_ids": []
+        },
+        "rows": 8,
+        "distinct_keys": 8,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:01:00+00:00",
+            "101"
+          ],
+          [
+            "SOLUSDT",
+            "1m",
+            "2024-01-02 00:02:00+00:00",
+            "101"
+          ]
+        ],
+        "content_sha256": "01d0933efac8bc3b54ddec1517d531f1e60183bc781dc6407fd2c5ef20e2ce5d"
+      }
+    ],
+    "partition_cursors": {
+      "market_candles_btcusdt_1m": "2024-01-02T00:02:00Z",
+      "market_candles_ethusdt_1m": "2024-01-01T00:02:00Z",
+      "market_candles_solusdt_1m": "2024-01-02T00:02:00Z"
+    },
+    "bounded": [
+      {
+        "case": "later-btc",
+        "report": {
+          "run_id": "df5c5d9dde314c12aabd0034ab020134",
+          "day": "2025-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:25:53.104340+00:00",
+          "sources": [
+            {
+              "symbol": "BTCUSDT",
+              "day": "2025-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-01.zip",
+              "timestamp_unit": "us",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "fd37b879ea2bce61c8ffdfc75348dd4c7d80596fd895b91bd4e6fae0425d2e42",
+              "bytes": 221,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 3,
+          "distinct_keys": 3,
+          "parquet_rows": 3,
+          "parquet_audit": {
+            "rows": 3,
+            "distinct_keys": 3,
+            "partitions": 1,
+            "files": 1,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 3,
+        "distinct_keys": 3,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "7865b4bf8659270b9d1444cfc91d81dc91b57d731cc1149bc525885ea37734a4"
+      },
+      {
+        "case": "earlier-eth",
+        "report": {
+          "run_id": "3976e7a854ea401db0ec19a416d69574",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:25:58.028997+00:00",
+          "sources": [
+            {
+              "symbol": "ETHUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "a2b50f04a038dcb8d3f5d8fdb18796ce2a1a1e19e0a8e17f24f1413cf2a423c8",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 6,
+          "distinct_keys": 6,
+          "parquet_rows": 6,
+          "parquet_audit": {
+            "rows": 6,
+            "distinct_keys": 6,
+            "partitions": 2,
+            "files": 2,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 6,
+        "distinct_keys": 6,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "df5e76c9937ee36172bdc5d2bc77adb76bf7afa274463f9d157e3b08b494bfb8"
+      },
+      {
+        "case": "older-same-btc",
+        "report": {
+          "run_id": "59cd6306eddd4e2288ff6d6fc0d68df1",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:26:03.206215+00:00",
+          "sources": [
+            {
+              "symbol": "BTCUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "6abf10dc5630964053d99a7864823734708ee4875c64da641d04ae48629e64fa",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 9,
+        "distinct_keys": 9,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "9518c9f6070a069cf850a3cff4133fa197e8902a95987a5a9dcd871ebd80aefa"
+      },
+      {
+        "case": "overlap-replay",
+        "report": {
+          "run_id": "fc2e5b8bafdc445cbe4b153b2ada57b6",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:26:08.610302+00:00",
+          "sources": [
+            {
+              "symbol": "ETHUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "a2b50f04a038dcb8d3f5d8fdb18796ce2a1a1e19e0a8e17f24f1413cf2a423c8",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 9,
+        "distinct_keys": 9,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "9518c9f6070a069cf850a3cff4133fa197e8902a95987a5a9dcd871ebd80aefa"
+      },
+      {
+        "case": "older-correction",
+        "report": {
+          "run_id": "88ec0b8c9e3c4ed0b6649c1ca779f466",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:26:13.903719+00:00",
+          "sources": [
+            {
+              "symbol": "ETHUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "944df8bf53d21731de612eb7da65c1ac69543d2d622e3edf7dbf76115ffc0d79",
+              "bytes": 218,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 9,
+        "distinct_keys": 9,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "ec4e2efc65a63cca02552374d8f364d68c648455939e0f79691db976f0cbc0b8"
+      },
+      {
+        "case": "corrected-replay",
+        "report": {
+          "run_id": "96688028377344d7988453ef013040e5",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:26:19.273873+00:00",
+          "sources": [
+            {
+              "symbol": "ETHUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "944df8bf53d21731de612eb7da65c1ac69543d2d622e3edf7dbf76115ffc0d79",
+              "bytes": 218,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "rows": 9,
+        "distinct_keys": 9,
+        "business_rows": [
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:00:00+00:00",
+            "101.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "BTCUSDT",
+            "1m",
+            "2025-01-01 00:02:00+00:00",
+            "103.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:00:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:01:00+00:00",
+            "102.00000000"
+          ],
+          [
+            "ETHUSDT",
+            "1m",
+            "2024-01-01 00:02:00+00:00",
+            "103.00000000"
+          ]
+        ],
+        "content_sha256": "ec4e2efc65a63cca02552374d8f364d68c648455939e0f79691db976f0cbc0b8"
+      }
+    ],
+    "all_previous_snapshot_file_bytes_preserved": true,
+    "limits": "Synthetic small fixtures; per-partition forward cursor excludes older rows and corrections. Use explicit bounded daily mode for those. First scoped load ignores old global resource state and merges submitted keys. No multiwriter, month-resource, dbt or v1 release claim."
+  },
+  "existing_integration": {
+    "fixtures": [
+      {
+        "replay": {
+          "run_id": "43da35db8bc14227b2d03aa753e4762a",
+          "day": "2024-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:26:51.275672+00:00",
+          "sources": [
+            {
+              "symbol": "BTCUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "85bdbbedec800bc9f50a2e10b947f1841f937e92123218a0b98f53a60fdf1e50",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            },
+            {
+              "symbol": "ETHUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "20e4ffe966515166c560a1ac41cd4a0f04bbb76708d12ee1ef5a30f7beffd0b7",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            },
+            {
+              "symbol": "SOLUSDT",
+              "day": "2024-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2024-01-01.zip",
+              "timestamp_unit": "ms",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "817315e3d340a58dcc4449de8aca59e0daeb5b13162705f7639ab64584eed5ed",
+              "bytes": 220,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "reconciled": {
+          "rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "business_content_sha256": "e88c692a6c811d4a0d42e958dff27840de99fb8e1264d671bba6e33aebeac1bd",
+          "per_symbol_summaries": [
+            {
+              "symbol": "BTCUSDT",
+              "utc_day": "2024-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            },
+            {
+              "symbol": "ETHUSDT",
+              "utc_day": "2024-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            },
+            {
+              "symbol": "SOLUSDT",
+              "utc_day": "2024-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            }
+          ]
+        },
+        "old_snapshot_unchanged": true
+      },
+      {
+        "replay": {
+          "run_id": "cf99e896597b491fbf3aeb1b24139885",
+          "day": "2025-01-01",
+          "mode": "synthetic-fixture",
+          "created_at": "2026-12-04T19:27:02.954821+00:00",
+          "sources": [
+            {
+              "symbol": "BTCUSDT",
+              "day": "2025-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-01.zip",
+              "timestamp_unit": "us",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "056140e87550cafbbd0baf4bfa425dec52df3090601c8d6096c9cef323062226",
+              "bytes": 221,
+              "accepted": 3,
+              "duplicates": 1
+            },
+            {
+              "symbol": "ETHUSDT",
+              "day": "2025-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-01.zip",
+              "timestamp_unit": "us",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "4490f13fb52482f294843fab4a844007b9e3b64f9237f114fd0571f1a9ca0ba0",
+              "bytes": 221,
+              "accepted": 3,
+              "duplicates": 1
+            },
+            {
+              "symbol": "SOLUSDT",
+              "day": "2025-01-01",
+              "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-01.zip",
+              "timestamp_unit": "us",
+              "expected_minutes": 1440,
+              "checksum_status": "verified",
+              "validation": "validated",
+              "row_counts": {
+                "input_rows": 4,
+                "valid_unique_rows": 3,
+                "duplicate_rows": 1,
+                "rejected_rows": 0
+              },
+              "sha256": "8c21f8520dceee6b954342770758d5b5de005a3648b5fec77c27f484f1f2954d",
+              "bytes": 221,
+              "accepted": 3,
+              "duplicates": 1
+            }
+          ],
+          "status": "published",
+          "stored_rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "parquet_audit": {
+            "rows": 9,
+            "distinct_keys": 9,
+            "partitions": 3,
+            "files": 3,
+            "schema_columns": 16,
+            "physical_partition_values_verified": true,
+            "full_row_multiset_reconciled": true,
+            "duckdb_memory_limit": "256MB",
+            "duckdb_threads": 1,
+            "historical_rows_fetched_into_python": 0
+          },
+          "rejected": 0
+        },
+        "reconciled": {
+          "rows": 9,
+          "distinct_keys": 9,
+          "parquet_rows": 9,
+          "business_content_sha256": "1faabf2474c6d47a7287e92de1057086c8ed30100e6ba45d68ad86cdd2881675",
+          "per_symbol_summaries": [
+            {
+              "symbol": "BTCUSDT",
+              "utc_day": "2025-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            },
+            {
+              "symbol": "ETHUSDT",
+              "utc_day": "2025-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            },
+            {
+              "symbol": "SOLUSDT",
+              "utc_day": "2025-01-01",
+              "candles": 3,
+              "expected_minutes": 1440,
+              "completeness": 0.0020833333333333333,
+              "open": "100.00000001",
+              "high": "103.00000000",
+              "low": "99.00000000",
+              "close": "103.00000000",
+              "volume": "7.50000000"
+            }
+          ]
+        },
+        "old_snapshot_unchanged": true
+      }
+    ],
+    "failure_drills": {
+      "bad_checksum": "marketpulse: error: SHA-256 mismatch for BTCUSDT-1m-2024-01-01.zip: expected 85bdbbedec800bc9f50a2e10b947f1841f937e92123218a0b98f53a60fdf1e50, calculated 5753eeabf4200c202c2a31a13aff502a479e340475a7a5f7385f5d5a12ce72a5",
+      "checksum_source": {
+        "symbol": "BTCUSDT",
+        "day": "2024-01-01",
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+        "timestamp_unit": "ms",
+        "expected_minutes": 1440,
+        "checksum_status": "rejected",
+        "validation": "not_started",
+        "row_counts": null,
+        "sha256": "5753eeabf4200c202c2a31a13aff502a479e340475a7a5f7385f5d5a12ce72a5",
+        "bytes": 32
+      },
+      "valid_checksum_bad_ohlc": "marketpulse: error: row 1: invalid_typed_candle; 4 rejected records",
+      "row_quarantine": {
+        "format_version": 1,
+        "kind": "row_validation",
+        "source": {
+          "symbol": "BTCUSDT",
+          "day": "2024-01-01",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+          "archive": "BTCUSDT-1m-2024-01-01.zip",
+          "member": "BTCUSDT-1m-2024-01-01.csv",
+          "timestamp_unit": "ms",
+          "sha256": "0b5e3e44173a41bcaf2f0b902e156c2f2e0a1514865797d767a1088211827797"
+        },
+        "counts": {
+          "input_rows": 4,
+          "valid_unique_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 4,
+          "published_rows": 0
+        },
+        "fingerprint_basis": "SHA-256 of UTF-8 compact JSON parsed string-field list",
+        "rejections": [
+          {
+            "row": 1,
+            "reason": "invalid_typed_candle",
+            "fields_sha256": "ad1445c3d45c17f6f409ea444159a9e8edb5f3536129f77369fd4d8f75fbdae1"
+          },
+          {
+            "row": 2,
+            "reason": "invalid_typed_candle",
+            "fields_sha256": "bc64f575343c8691df723cc8dd71b1b300810d7d77c9f97acbb442e0bfd4e5c5"
+          },
+          {
+            "row": 3,
+            "reason": "invalid_typed_candle",
+            "fields_sha256": "fb2a296e8cf245f63ffd913f8b63f8782838760c15202f19da3b3b4a8d3f6258"
+          },
+          {
+            "row": 4,
+            "reason": "invalid_typed_candle",
+            "fields_sha256": "fb2a296e8cf245f63ffd913f8b63f8782838760c15202f19da3b3b4a8d3f6258"
+          }
+        ]
+      },
+      "pointer_and_all_trusted_snapshot_bytes_unchanged": true,
+      "rejected_runs": 2
+    },
+    "browser": [
+      {
+        "state": "empty",
+        "screenshot": "empty.png",
+        "read_only_bytes_verified": false
+      },
+      {
+        "state": "error",
+        "screenshot": "invalid-pointer.png",
+        "read_only_bytes_verified": false
+      },
+      {
+        "state": "fixture",
+        "screenshot": "fixture-eth.png",
+        "read_only_bytes_verified": true
+      }
+    ],
+    "public_source": null,
+    "owned_dashboard_and_browser_processes_exited": true
+  },
+  "range_plan": {
+    "status": "passed",
+    "integration": "Actual installed Python package CLI subprocesses; no CLI/plan mocks",
+    "platform": "Windows",
+    "archive_count": 93,
+    "file_count": 186,
+    "planned_max_bytes": 97612800,
+    "manifest_sha256": "65eded0b53bf89acf020224743d4416700bcf7b1fc18bac373a8e66c8e8e8c08",
+    "repeatable_with_reordered_symbols": true,
+    "rejected_cases": {
+      "file_budget": true,
+      "byte_budget": true,
+      "range_limit": true,
+      "unsafe_symbol": true,
+      "canonical_date": true
+    },
+    "all_existing_data_bytes_and_file_set_unchanged": true,
+    "limits": "Offline planning only. Source existence/sizes, actual month ingestion, retry traffic and expanded/storage output are unverified."
+  },
+  "synthetic_history_export": {
+    "status": "passed",
+    "kind": "offline synthetic SQL history export",
+    "recorded_at_utc": "2026-12-04T19:26:46.239582+00:00",
+    "platform": "Windows",
+    "duckdb_version": "1.5.5",
+    "synthetic_days": 31,
+    "symbols": 3,
+    "audit": {
+      "rows": 133920,
+      "distinct_keys": 133920,
+      "partitions": 93,
+      "files": 93,
+      "schema_columns": 16,
+      "physical_partition_values_verified": true,
+      "full_row_multiset_reconciled": true,
+      "duckdb_memory_limit": "256MB",
+      "duckdb_threads": 1,
+      "historical_rows_fetched_into_python": 0
+    },
+    "elapsed_seconds": 4.437,
+    "python_tracemalloc_peak_bytes": 58785,
+    "python_peak_budget_bytes": 8388608,
+    "limits": "Tracemalloc excludes DuckDB/native allocations and source creation. 256MB is DuckDB's buffer setting, not an RSS/process cap. Single-run elapsed time is not a throughput benchmark. No source downloads, ingestion-month or dlt resource claim."
+  },
+  "screenshot": "Current actual synthetic fixture-eth.png inspected; prior published screenshots remain historical.",
+  "limits": "Synthetic local evidence only, not a new exchange/month ingestion or performance result. Forward per-partition cursors still exclude older/corrected keys; explicit bounded daily merge handles those. Legacy global cursor remains untouched and is not reused as a scoped cursor. No database/state deletion, migration, dependency, multiwriter/recovery or v1 release claim."
+}

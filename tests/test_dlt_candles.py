@@ -6,13 +6,16 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID
 
+import dlt
 import duckdb
 
 from marketpulse import cli
 from marketpulse.contracts import MarketCandle
 from marketpulse.ingestion.dlt_candles import (
     DLT_DATASET_NAME,
+    DLT_PIPELINE_NAME,
     DLT_TABLE_NAME,
+    incremental_candles,
     load_incremental_candles,
 )
 
@@ -20,11 +23,11 @@ RUN_ID = UUID("f7ec9eae-7d31-4171-b039-0269c8d1c6e4")
 INGESTION_TIME = datetime(2026, 9, 19, tzinfo=UTC)
 
 
-def _candle(minute: int, *, close: str = "42266.95000000") -> MarketCandle:
+def _candle(minute: int, *, close: str = "42266.95000000", symbol: str = "BTCUSDT") -> MarketCandle:
     open_time = datetime(2024, 1, 1, tzinfo=UTC) + timedelta(minutes=minute)
     return MarketCandle.model_validate(
         {
-            "symbol": "BTCUSDT",
+            "symbol": symbol,
             "interval": "1m",
             "open_time": open_time,
             "open": "42283.58000000",
@@ -50,7 +53,7 @@ def _stored_rows(destination: Path) -> list[tuple[str, str, str]]:
             f"""
             SELECT symbol, CAST(open_time AS VARCHAR), close
             FROM {DLT_DATASET_NAME}.{DLT_TABLE_NAME}
-            ORDER BY open_time
+            ORDER BY open_time, symbol, interval
             """
         ).fetchall()
     finally:
@@ -190,3 +193,74 @@ def test_cli_full_sample_rerun_keeps_one_row_per_candle_key(
     finally:
         connection.close()
     assert (row_count, distinct_keys) == (5, 5)
+
+
+def test_later_btc_cursor_does_not_skip_earlier_eth_or_same_time_sol(tmp_path):
+    destination = tmp_path / "isolated.duckdb"
+    load_incremental_candles([_candle(1440), _candle(1441)], destination_path=destination)
+    load_incremental_candles(
+        [_candle(0, symbol="ETHUSDT"), _candle(1, symbol="ETHUSDT")],
+        destination_path=destination,
+    )
+    load_incremental_candles([_candle(1441, symbol="SOLUSDT")], destination_path=destination)
+    rows = _stored_rows(destination)
+    assert sorted(row[0] for row in rows) == ["BTCUSDT"] * 2 + ["ETHUSDT"] * 2 + ["SOLUSDT"]
+
+
+def test_incremental_state_does_not_cross_sibling_database_destinations(tmp_path):
+    first, second = tmp_path / "first.duckdb", tmp_path / "second.duckdb"
+    load_incremental_candles([_candle(1440)], destination_path=first)
+    load_incremental_candles([_candle(0)], destination_path=second)
+    assert len(_stored_rows(first)) == len(_stored_rows(second)) == 1
+
+
+def test_mixed_unsorted_partition_overlap_replays_without_duplicate_keys(tmp_path):
+    destination = tmp_path / "mixed.duckdb"
+    first = [
+        _candle(1441),
+        _candle(2, symbol="ETHUSDT"),
+        _candle(0, symbol="ETHUSDT"),
+        _candle(1, symbol="SOLUSDT"),
+        _candle(1440),
+    ]
+    load_incremental_candles(first, destination_path=destination)
+    overlap = [
+        _candle(2, symbol="ETHUSDT"),
+        _candle(3, symbol="ETHUSDT"),
+        _candle(1, symbol="SOLUSDT"),
+        _candle(2, symbol="SOLUSDT"),
+        _candle(1441),
+        _candle(1442),
+    ]
+    load_incremental_candles(overlap, destination_path=destination)
+    before = _stored_rows(destination)
+    load_incremental_candles(list(reversed(overlap)), destination_path=destination)
+    assert _stored_rows(destination) == before
+    assert len(before) == 8
+    assert sorted(row[0] for row in before) == ["BTCUSDT"] * 3 + ["ETHUSDT"] * 3 + ["SOLUSDT"] * 2
+
+
+def test_legacy_global_cursor_is_not_reused_as_a_partition_cursor(tmp_path):
+    destination = tmp_path / "legacy.duckdb"
+    legacy = dlt.pipeline(
+        pipeline_name=DLT_PIPELINE_NAME,
+        pipelines_dir=str(tmp_path / ".dlt"),
+        destination=dlt.destinations.duckdb(str(destination)),
+        dataset_name=DLT_DATASET_NAME,
+    )
+    legacy.run(incremental_candles([_candle(1440)]))
+    load_incremental_candles(
+        [_candle(0, symbol="ETHUSDT"), _candle(0), _candle(1440)],
+        destination_path=destination,
+    )
+    rows = _stored_rows(destination)
+    assert len(rows) == 3
+    load_incremental_candles([_candle(1)], destination_path=destination)
+    assert _stored_rows(destination) == rows  # older BTC now needs explicit bounded mode
+
+
+def test_empty_initial_load_is_a_noop_without_database_or_state_creation(tmp_path):
+    destination = tmp_path / "empty.duckdb"
+    result = load_incremental_candles([], destination_path=destination)
+    assert result.submitted_rows == 0 and result.load_ids == ()
+    assert not destination.exists() and not (tmp_path / ".dlt").exists()

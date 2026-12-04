@@ -35,6 +35,54 @@ Wrong units are rejected, not guessed. Duplicate identical keys are counted;
 conflicting duplicates reject the batch. Invalid rows are collected within the
 bounded archive, and the whole batch fails closed; valid rows are not salvaged.
 
+## Cursor and backfill policy
+
+The two loading modes have different purposes:
+
+| Mode | State and merge policy |
+| --- | --- |
+| Sample `load-sample` / `load_incremental_candles` | Forward `open_time` cursor per `(symbol, interval)`; older rows in that same partition remain excluded |
+| Explicit `batch-day` / `load_bounded_candles` | No time cursor; merge all validated supplied business keys, including older days and corrected values |
+
+Both use `(symbol, interval, open_time)` in the same destination table. A later
+BTC load cannot advance ETH or SOL's cursor. Each concurrently bound resource
+has its own mutable Incremental instance as well as its own stable state name.
+Input need not be sorted across or within partitions. Empty incremental input
+is a no-op, not a pending-load recovery command. Submitted-row counts describe
+inputs, not inserted/updated destination rows.
+
+Forward mode is not a correction/upsert feed: dlt may deduplicate a seen key at
+the cursor boundary, and older rows are filtered. Use explicit bounded mode for
+late data or corrections, even for a symbol already loaded. A verified archive's
+supplied key replaces that key's prior values; keys absent from the supplied
+archive remain. This is merge, not a full-day deletion/replacement operation.
+Conflicting duplicates within an archive still reject the entire batch.
+
+The previous sample loader used resource `market_candles` with one global
+cursor. New names are `market_candles_btcusdt_1m`, `..._ethusdt_1m` and
+`..._solusdt_1m`. Old state is left intact and is not copied into those keys.
+The first scoped load reprocesses every submitted key, merging into the existing
+table without duplication. It can update a submitted existing value on that
+first pass; afterwards each new cursor applies normally. No database or state
+reset/deletion is required.
+
+Run the synthetic persistent-state and archive demonstration in a new directory:
+
+```powershell
+uv run python scripts/demo_backfill.py --artifacts artifacts/backfill
+```
+
+It uses actual separate processes/dlt/DuckDB and the installed archive CLI,
+without HTTP. Six incremental runs end with eight keys and three independently
+verified cursors. Six daily runs load later BTC, earlier ETH and older BTC,
+replay overlap, apply an older ETH correction and replay it, ending at nine
+unique keys with matching typed/Parquet values. Every earlier snapshot file
+remains byte-identical. Native observations are in
+[the 5 December report](backfill-native-2026-12-05.json); CI retains a new
+`backfill/backfill.json` artifact report for its own Linux execution.
+The existing daily lock/publication gates remain; this is not a multiwriter,
+arbitrary-range ingestion, month resource or full M10/v1 recovery claim.
+
 ## Parquet integrity
 
 Before publishing `current.json`, a candidate must pass `parquet.validate_export`:

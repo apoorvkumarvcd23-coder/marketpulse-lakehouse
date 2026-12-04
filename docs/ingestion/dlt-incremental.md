@@ -11,10 +11,16 @@ The first run writes validated candle records to an ignored DuckDB database:
       -> merge using (symbol, interval, open_time)
       -> data/dlt/marketpulse.duckdb
 
-An incremental cursor is the last open_time dlt saved after a successful load.
-On the next run, rows older than that value are skipped. The candle business key
-is configured as the merge key as additional protection when the cursor boundary
-overlaps a previously seen row.
+An incremental cursor is the last open_time dlt saved after a successful load
+for one symbol/interval resource. Since 5 December, BTC, ETH and SOL have
+independent cursor state and fresh incremental instances, while merging into
+one table. Later BTC cannot hide earlier ETH. Within that same partition, rows
+older than the saved cursor are still skipped; a seen key at the boundary may
+also be deduplicated. Forward mode is not a correction feed.
+
+Use the explicit bounded daily archive mode for late data or corrected keys:
+it merges every validated supplied key without applying a time cursor.
+See [cursor/backfill policy and legacy-state migration](../BATCH_RUNBOOK.md#cursor-and-backfill-policy).
 
 ## Run it
 
@@ -33,12 +39,12 @@ To keep an experiment separate, provide explicit locations:
 
 - incremental_candles converts only trusted MarketCandle objects to JSON-safe
   records.
-- open_time is dlt persistent cursor.
+- open_time is dlt's persistent cursor per symbol/interval, not a global watermark.
 - (symbol, interval, open_time) is the primary business key used for merge.
 - The destination database name and dataset name intentionally differ. DuckDB
   treats a same-named database catalog and schema as ambiguous.
-- Focused tests cover the first load, an overlap plus one new candle, an empty
-  rerun, and the CLI handoff.
+- Focused real-dlt tests cover first load, mixed unsorted overlap, independent
+  symbols/destinations, legacy state, empty no-op and the CLI handoff.
 
 ## Current boundary
 
@@ -50,8 +56,8 @@ loading layer.
 
 ## Interview-sized explanation
 
-"I used dlt for a narrow incremental loading boundary. A cursor on candle
-open_time avoids resubmitting old records after a successful run, and the candle
+"I used dlt for a narrow incremental loading boundary. Separate symbol/interval
+cursors on candle open_time avoid resubmitting old records after a successful run, and the candle
 business key is configured for merge so boundary overlap does not create a
 second logical candle. I kept raw source storage and the ingestion manifest
 separate because they answer different questions: source provenance and
