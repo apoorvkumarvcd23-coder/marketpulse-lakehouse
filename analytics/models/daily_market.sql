@@ -9,6 +9,8 @@ with minute_candles as (
         1440 as expected_minutes,
         count(*) / 1440.0 as completeness,
         arg_min(open, open_time) as first_open,
+        max(high) as high,
+        min(low) as low,
         arg_max(close, open_time) as last_close,
         sum(volume) as total_volume,
         stddev_samp(case when open_time = prior_time + interval '1 minute'

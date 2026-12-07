@@ -54,15 +54,23 @@ def demonstrate(directory: Path) -> dict:
         """).fetchall()
         summaries = target.execute("""
             SELECT symbol, candle_count, completeness, total_volume, observed_open_to_close_return,
-                   minute_log_return_volatility, latest_candle_at, latest_ingested_at
+                   minute_log_return_volatility, latest_candle_at, latest_ingested_at,
+                   first_open, high, low, last_close
             FROM analytics.daily_market ORDER BY symbol
         """).fetchall()
     assert observed == expected and len(observed) == 9
     assert len(summaries) == 3
-    for symbol, count, completeness, volume, change, volatility, latest, ingested in summaries:
+    for summary in summaries:
+        symbol, count, completeness, volume, change, volatility, latest, ingested, *ohlc = summary
         candles = [row for row in expected if row[0] == symbol]
         assert count == len(candles) == 3 and math.isclose(completeness, count / 1440)
         assert volume == sum(row[9] for row in candles)
+        assert ohlc == [
+            candles[0][5],
+            max(row[6] for row in candles),
+            min(row[7] for row in candles),
+            candles[-1][8],
+        ]
         assert math.isclose(change, float(candles[-1][8] / candles[0][5] - 1))
         minute_returns = [math.log(float(b[8] / a[8])) for a, b in pairwise(candles)]
         assert math.isclose(volatility, statistics.stdev(minute_returns), abs_tol=1e-12)

@@ -16,7 +16,11 @@ models:
     description: One typed UTC minute candle per symbol, interval and opening time.
     columns:
       - name: symbol
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT']
       - name: interval
         data_tests:
           - not_null

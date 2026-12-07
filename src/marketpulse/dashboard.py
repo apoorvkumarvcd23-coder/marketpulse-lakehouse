@@ -70,7 +70,8 @@ try:
     start, end = st.slider("UTC hours", 0, 24, (0, 24))
     chart = query_snapshot(
         *key,
-        "SELECT open_time, close, volume FROM marketpulse_data.typed_candles "
+        "SELECT open_time, CAST(close AS DOUBLE) AS close, CAST(volume AS DOUBLE) AS volume "
+        "FROM marketpulse_data.typed_candles "
         "WHERE symbol=? AND trade_date=? AND date_part('hour',open_time)>=? "
         "AND date_part('hour',open_time)<? ORDER BY open_time LIMIT 1440",
         (symbol, day, start, end),
