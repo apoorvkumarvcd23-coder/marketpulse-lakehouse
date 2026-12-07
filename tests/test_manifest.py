@@ -41,6 +41,29 @@ def test_missing_manifest_loads_as_an_empty_versioned_document(tmp_path: Path) -
     assert store.load() == ManifestDocument()
 
 
+def test_stale_writer_merges_unrelated_source_but_cannot_replace_advanced_source(tmp_path):
+    path = tmp_path / "manifest.json"
+    first, second = ManifestStore(path), ManifestStore(path)
+    plan = _plan(first, tmp_path)
+    stale = second.load()
+    later = first.begin_attempt(SOURCE_URL, now=STARTED_AT + timedelta(seconds=1))
+    url = "https://example.test/data/ETHUSDT.zip"
+    unrelated_store = ManifestStore(tmp_path / "unrelated.json")
+    unrelated = unrelated_store.plan(
+        source_url=url,
+        checksum_url=url + ".CHECKSUM",
+        archive_path=tmp_path / "second.zip",
+        checksum_path=tmp_path / "second.zip.CHECKSUM",
+        now=STARTED_AT,
+    )
+    assert second._publish_record(stale, unrelated) == unrelated
+    assert first.load().records == {SOURCE_URL: later, url: unrelated}
+    assert first.load().revision == 3
+    with pytest.raises(ManifestConflictError, match="advanced before publication"):
+        second._publish_record(stale, plan)
+    assert first.load().records == {SOURCE_URL: later, url: unrelated}
+
+
 def test_plan_is_persisted_and_identical_replanning_is_idempotent(tmp_path: Path) -> None:
     store = ManifestStore(tmp_path / "manifest.json")
 

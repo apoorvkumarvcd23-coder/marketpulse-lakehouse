@@ -13,6 +13,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from marketpulse.file_lock import LockBusyError, exclusive_lock
+
 MAX_MANIFEST_BYTES = 5 * 1024 * 1024
 
 
@@ -29,7 +31,7 @@ class ManifestWriteError(ManifestError):
 
 
 class ManifestConflictError(ManifestError):
-    """An existing source key was planned with different immutable metadata."""
+    """A source has incompatible metadata or advanced before this write."""
 
 
 class InvalidManifestTransition(ManifestError):
@@ -390,13 +392,22 @@ class ManifestStore:
         document: ManifestDocument,
         record: ManifestRecord,
     ) -> ManifestRecord:
-        records = dict(document.records)
-        records[record.source_url] = record
-        updated = ManifestDocument(
-            revision=document.revision + 1,
-            records=records,
-        )
-        self._save(updated)
+        lock = self.path.with_name(f".{self.path.name}.lock")
+        try:
+            with exclusive_lock(lock, timeout=5):
+                latest = self.load()
+                existing = latest.records.get(record.source_url)
+                if existing != document.records.get(record.source_url):
+                    if existing == record:
+                        return existing
+                    raise ManifestConflictError(
+                        "source advanced before publication; reload and retry"
+                    )
+                records = dict(latest.records)
+                records[record.source_url] = record
+                self._save(ManifestDocument(revision=latest.revision + 1, records=records))
+        except LockBusyError as exc:
+            raise ManifestWriteError(str(exc)) from exc
         return record
 
     def _save(self, document: ManifestDocument) -> None:
@@ -407,6 +418,8 @@ class ManifestStore:
             indent=2,
             sort_keys=True,
         )
+        if len(payload.encode("utf-8")) + 1 > MAX_MANIFEST_BYTES:
+            raise ManifestWriteError("publication would exceed the readable manifest size limit")
         try:
             with temporary_path.open("x", encoding="utf-8", newline="\n") as target:
                 target.write(f"{payload}\n")

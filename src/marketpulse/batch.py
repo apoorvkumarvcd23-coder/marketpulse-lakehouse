@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import os
 import re
 import shutil
 from contextlib import contextmanager
@@ -21,6 +20,7 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 import duckdb
 
 from marketpulse.contracts import MarketCandle, MarketSymbol
+from marketpulse.file_lock import LockBusyError, exclusive_lock
 from marketpulse.ingestion.binance_sample import download_sample
 from marketpulse.ingestion.checksum import (
     ChecksumError,
@@ -230,30 +230,11 @@ def read_archive(path: Path, source: Source, run_id: str) -> tuple[list[MarketCa
 @contextmanager
 def writer_lock(root: Path):
     """OS-owned nonblocking lock releases on process death; never unlink the lock file."""
-    root.mkdir(parents=True, exist_ok=True)
-    with (root / ".writer.lock").open("a+b") as handle:
-        handle.write(b"0")
-        handle.flush()
-        handle.seek(0)
-        try:
-            if os.name == "nt":
-                import msvcrt
-
-                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
-
-                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError as exc:
-            raise BatchError("another batch writer is active") from exc
-        try:
+    try:
+        with exclusive_lock(root / ".writer.lock"):
             yield
-        finally:
-            handle.seek(0)
-            if os.name == "nt":
-                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-            else:
-                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    except LockBusyError as exc:
+        raise BatchError("another batch writer is active") from exc
 
 
 def current_snapshot(root: Path) -> Path | None:

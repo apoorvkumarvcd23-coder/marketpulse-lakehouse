@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import time
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -152,6 +153,51 @@ def test_writer_lock_rejects_other_process_and_releases_after_exit(tmp_path):
         assert b"another batch writer is active" in completed.stderr
     with batch.writer_lock(tmp_path):
         pass
+
+
+def test_abrupt_writer_exit_preserves_snapshot_and_allows_replay(tmp_path):
+    root, fixtures, ready = (tmp_path / name for name in ("batch", "fixture", "staged"))
+    original = date(2024, 1, 1)
+    following = date(2024, 1, 2)
+    for day in (original, following):
+        batch.create_fixture(fixtures, day)
+    batch.run_batch(original, root=root, fixture_dir=fixtures)
+    trusted = batch.current_snapshot(root)
+    assert trusted is not None
+    pointer = (root / "current.json").read_bytes()
+    inventory = {p: sha256_file(p) for p in trusted.rglob("*") if p.is_file()}
+    child = """
+from datetime import date
+from pathlib import Path
+import sys,time
+from marketpulse import batch
+build=batch.build_analytics
+def stop_after_export(*args):
+    build(*args)
+    Path(sys.argv[3]).touch()
+    time.sleep(90)
+batch.build_analytics=stop_after_export
+batch.run_batch(date(2024,1,2),root=Path(sys.argv[1]),fixture_dir=Path(sys.argv[2]))
+"""
+    with subprocess.Popen(
+        [sys.executable, "-c", child, str(root), str(fixtures), str(ready)]
+    ) as writer:
+        try:
+            deadline = time.monotonic() + 30
+            while not ready.exists() and writer.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.025)
+            assert ready.is_file() and writer.poll() is None
+            with pytest.raises(batch.BatchError, match="another batch writer is active"):
+                batch.run_batch(following, root=root, fixture_dir=fixtures)
+        finally:
+            if writer.poll() is None:
+                writer.kill()
+            writer.wait(timeout=10)
+    assert (root / "current.json").read_bytes() == pointer
+    assert {p: sha256_file(p) for p in inventory} == inventory
+    resumed = batch.run_batch(following, root=root, fixture_dir=fixtures)
+    assert resumed["stored_rows"] == resumed["distinct_keys"] == resumed["parquet_rows"] == 18
+    assert {p: sha256_file(p) for p in inventory} == inventory
 
 
 def test_dashboard_empty_error_and_filtered_snapshot(tmp_path, monkeypatch):

@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import pytest
 
 from marketpulse import cli
+from marketpulse.file_lock import exclusive_lock
 from marketpulse.ingestion import (
     SAMPLE_ARCHIVE_NAME,
     SAMPLE_CHECKSUM_NAME,
@@ -16,6 +17,7 @@ from marketpulse.ingestion import (
     SAMPLE_URL,
     ManifestStatus,
     ManifestStore,
+    SampleDownloadError,
     SampleIntegrityError,
     fetch_sample,
 )
@@ -79,6 +81,18 @@ def test_completed_rerun_revalidates_without_mutating_manifest(tmp_path: Path) -
     assert second.manifest_status is ManifestStatus.PROCESSED
     assert second.manifest_attempts == 1
     assert store.load().revision == revision
+
+
+def test_competing_sample_call_cannot_change_a_verified_pair_or_manifest(tmp_path):
+    archive, checksum, _ = _write_valid_cache(tmp_path)
+    batch = fetch_sample(tmp_path, limit=1)
+    manifest = batch.manifest_path
+    before = [p.read_bytes() for p in (archive, checksum, manifest)]
+    with exclusive_lock(tmp_path / ".sample-writer.lock"):
+        with pytest.raises(SampleDownloadError, match="another sample writer is active"):
+            fetch_sample(tmp_path, limit=1, force=True)
+    assert [p.read_bytes() for p in (archive, checksum, manifest)] == before
+    assert fetch_sample(tmp_path, limit=1).manifest_attempts == 1
 
 
 def test_verified_checkpoint_resumes_at_processing(tmp_path: Path) -> None:

@@ -332,7 +332,18 @@ def fetch_sample(
     http_client: HttpClient | None = None,
 ) -> SampleBatch:
     """Resume the fixed sample ingestion from its latest durable checkpoint."""
+    from marketpulse.file_lock import LockBusyError, exclusive_lock
+
     output_directory = Path(output_directory)
+    # Serialize use of the raw pair even if callers use different manifests.
+    try:
+        with exclusive_lock(output_directory / ".sample-writer.lock"):
+            return _fetch_sample(output_directory, limit, force, manifest_path, http_client)
+    except LockBusyError as exc:
+        raise SampleDownloadError("another sample writer is active") from exc
+
+
+def _fetch_sample(output_directory, limit, force, manifest_path, http_client):
     archive_path = output_directory / SAMPLE_ARCHIVE_NAME
     checksum_path = output_directory / SAMPLE_CHECKSUM_NAME
     store = ManifestStore(manifest_path or output_directory / DEFAULT_MANIFEST_NAME)
