@@ -167,6 +167,17 @@ def test_dashboard_empty_error_and_filtered_snapshot(tmp_path, monkeypatch):
     view.selectbox[0].select("ETHUSDT").run()
     assert view.dataframe[0].value.iloc[0]["symbol"] == "ETHUSDT"
     assert "Partial historical day" in view.warning[0].value
+    view.radio[0].set_value("Base asset volume")
+    view.slider[0].set_value((1, 2)).run()
+    assert not view.exception
+    assert any("No candles fall within" in item.value for item in view.info)
+    view.slider[0].set_value((0, 24)).run()
+    newer = date(2024, 1, 2)
+    batch.create_fixture(fixtures, newer)
+    batch.run_batch(newer, root=root, fixture_dir=fixtures)
+    view.run()
+    assert newer.isoformat() in view.selectbox[1].options
+    assert not view.exception
     (root / "current.json").write_text('{"run_id":"../escape"}')
     view.run()
     assert not view.exception and "could not be read" in view.error[0].value
