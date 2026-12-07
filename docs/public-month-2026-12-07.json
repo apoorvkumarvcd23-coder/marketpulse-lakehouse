@@ -1,0 +1,2106 @@
+{
+  "start": "2025-01-01",
+  "end_exclusive": "2025-02-01",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "source_files": 186,
+  "source_payload_bytes": 6375453,
+  "planned_max_payload_bytes": 97612800,
+  "budgets": {
+    "max_files": 186,
+    "max_bytes": 97612800
+  },
+  "unique_candles": 133920,
+  "partitions": 93,
+  "duplicate_rows": 0,
+  "rejected_rows": 0,
+  "wall_seconds": 479.36442660000466,
+  "retained_bytes": 445280464,
+  "limits": "Daily snapshots retained. Limits exclude retries, temporary files and RSS.",
+  "python": "3.12.13",
+  "duckdb": "1.5.5",
+  "batch_source_commit": "79ea3d52068d3e8a334e938de1398c829fc640fc",
+  "runner_sha256_git_lf": "99784087fc15c2e9a8db858941e93d815db90c2de7c32baf4a22172bdac94ae8",
+  "days": [
+    {
+      "day": "2025-01-01",
+      "run_id": "cb85f56be162411caf7de85bef248a82",
+      "stored_rows": 4320,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-01",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-01.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "10a12909f1b0e3fcc6b7f502e5ea9be5d1ba3455dd8ab16cc61c8650640ba7c0",
+          "bytes": 69062,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-01",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-01.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "26cc71cf7a2bd0232cf0e8aaaf529fc6674ba20059028023eb346232ee4dbf91",
+          "bytes": 66406,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-01",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-01.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "196968e2317902f3f285c34b8669784972410c338feafbc66f6f354687c03c91",
+          "bytes": 61474,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "run_id": "2dea65235f3b47daad78d03be7bcda61",
+      "stored_rows": 8640,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-02",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-02.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "136bb226ab2c8a70063d5b4990d0724831ddb3a49a4e97ea47175e48b1dd8bf3",
+          "bytes": 72077,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-02",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-02.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "57d20c3784ae3f81e750e77fdaf547ebf2699f2288fa01d9faf9db0b36d124b0",
+          "bytes": 68451,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-02",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-02.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "b08a1612e8d84deb4f0c9b7189132b78403ccfe641a1128bb1ae31c21b7cc4fa",
+          "bytes": 63171,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "run_id": "eb865ea1bc234ad1a44f34a5a58f1724",
+      "stored_rows": 12960,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-03",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-03.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8feace594cbe65c917c596ee1bddf79292ee2269233b748e03128da566d9f6e2",
+          "bytes": 70334,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-03",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-03.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "e692be04ae38b2a7b3efe0eeefc1075c40e73381271580e41885d735a455458c",
+          "bytes": 67918,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-03",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-03.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8f4ba511a9ef6a3ef450077c645887c79f95a97e00c3f961a7bade5bb78a3a7a",
+          "bytes": 63009,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "run_id": "643ffacf406141059fa0d4c33b126b36",
+      "stored_rows": 17280,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-04",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-04.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "0b82576501d46009a20b84462ad177c7f6af515efbbf7accd3bd620b514a88b5",
+          "bytes": 67512,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-04",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-04.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "19740b0bb07122274038ee83f739f67e42f1264b2d3e99c2ce5ed74f64c943fa",
+          "bytes": 66975,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-04",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-04.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "85299e25eed355a0e9468fb5ccd3ecf04d295b5b4235d219e4fecc3850a90419",
+          "bytes": 61465,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "run_id": "b7f667e6b75d426eadcaa5801bca1bf6",
+      "stored_rows": 21600,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-05",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-05.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "7773e9bbdef11a575de91fa8b36916c07abf7def85d2ddbdaec096fa09a7d440",
+          "bytes": 67255,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-05",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-05.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "91afb14a6c61f8a89be257477242cff76618914e0250a0250a92937565e24e8c",
+          "bytes": 65950,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-05",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-05.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "710a1d890b497c2c2df7bc0fdb3b722da43929f73915d2196c44333f4e0fc275",
+          "bytes": 61505,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "run_id": "2f36d484529340f8b916da82cff16679",
+      "stored_rows": 25920,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-06",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-06.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "4332f1e3f7db5d1aacaa7a21bf8b1e72ede11906eee34b2916c9933610d034a5",
+          "bytes": 72324,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-06",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-06.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "3ffab1466db66adf64101737eb828ffded80c961c06e775a040ea042d08bddaa",
+          "bytes": 68503,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-06",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-06.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "15d0365ba9301f4b83ae839bcec7c941f4112c5a86eecdb2bec000e629df4ade",
+          "bytes": 62751,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "run_id": "5c48427859fe463cb1d139c854f7a931",
+      "stored_rows": 30240,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-07",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-07.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "29d7d1ed4a23ca9bcb288f21f9e0cd9784d80c3856cb815714d82466f122576c",
+          "bytes": 72057,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-07",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-07.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "9e3197bf5fa18fcfe8aca51ee3eac91ba0a3ecf4497d204dd06582f785cc654d",
+          "bytes": 68722,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-07",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-07.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "037ee29213561e963963d53057eecbcfd7fbc4a4460b2b44358648f7e1d5eb35",
+          "bytes": 62661,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "run_id": "4b487626783541ca822d82068857ed46",
+      "stored_rows": 34560,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-08",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-08.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8cdfeaeb76bf404123e94a904b8763d398f9107d10ea97e4e4fa8bb72cbb9647",
+          "bytes": 73797,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-08",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-08.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "ca1687a9f30443c028879433ef03b5dc5af46493a3c940d29a04cad088664a86",
+          "bytes": 70111,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-08",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-08.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "260558261995afe4f8b8869f262a0e3a93ac470ca06df8e22f9badc28fd0ba27",
+          "bytes": 64174,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "run_id": "b3ca68c301f24c539a4e8c4139560847",
+      "stored_rows": 38880,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-09",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-09.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "06a0aa782f902f89d8f207e8b39801fcd35b55e57c84517253e0d9d314ebf135",
+          "bytes": 73900,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-09",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-09.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "bc7c5fcdc1695f5cd1a569319eb24e3c9d401fd5ed33e8113bc1ff61e8aa2233",
+          "bytes": 69883,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-09",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-09.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "e67e546fe1a64acae09e09b9b19f7a64470e4b83bb1596db79d513a52f481ed7",
+          "bytes": 63701,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "run_id": "c0c3be048ee4405b81f3389e84a4fd31",
+      "stored_rows": 43200,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-10",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-10.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "4ba35484272bc737d6be47e376ec4e0c829bef4774e84cc87b3847f860b6ec44",
+          "bytes": 73171,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-10",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-10.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "7c1534876c4dc159010bd081a6df43bd17139bd40faa69601a1dcd9b4fd5c182",
+          "bytes": 69000,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-10",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-10.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "16e2ad3c26eaa4218759a5ea9694eb3d6fd0524e6b035b5aa32321f68e8a3f60",
+          "bytes": 63339,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "run_id": "bb3764febaca4a8f9552323ae80819b0",
+      "stored_rows": 47520,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-11",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-11.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "fcb3371095a1cef25144b47d4be8284cfdc72e0416d44d95ff4ebe173dd05a7d",
+          "bytes": 68213,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-11",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-11.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "79fe152b82d9cc9367b7b257c39e73193edeca55dbaba3539d01d3b36e452c19",
+          "bytes": 65904,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-11",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-11.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "b76c828ab892317a926de8fe2075beba9f6e6a72ffbb49bf4fb7d583e38662fd",
+          "bytes": 61595,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "run_id": "4da49e300ff14429ac9d48c58b4b3882",
+      "stored_rows": 51840,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-12",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-12.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "532c99906e3a5d54aa20510ef8ca8ac9d7bc1368074db1447117ae4de9704991",
+          "bytes": 68188,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-12",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-12.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "1e7250c6bcd86b6fc04657f00711030b23e60ab764ceb3a635838c6f264ffe87",
+          "bytes": 65927,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-12",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-12.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "0e1ab58bf7157b18ac73236c708e60dc97ba30a340bf8a398d0e077d30c26f1d",
+          "bytes": 60601,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "run_id": "f3c804fa89994c28b91a4d16094762d6",
+      "stored_rows": 56160,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-13",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-13.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "4af7a0c564b3686b88d0a34aca9241906fb8d5aaf553351f3f6b2ed7a28cb712",
+          "bytes": 74423,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-13",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-13.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "ce5d792cf989b31cbe0d099dc738fa01ce5428dbee229aeb8a993b5244dbd6bc",
+          "bytes": 70930,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-13",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-13.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "6e8dff7766bf671b42ad01eb597f5fdab1fc1fd3f6802fc4113359fdb31dfbed",
+          "bytes": 64676,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "run_id": "9cc37764c3164c5f98d458e681c0f082",
+      "stored_rows": 60480,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-14",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-14.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "a8d8d48a0652a06e4ffd9b2f6d81adb5b5279bd715339a8e552b5f626cf54b0b",
+          "bytes": 72854,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-14",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-14.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8944de72d3be3237d85ad0b1744216c9c2ecdb0fc676465f28f928d70c8d2e20",
+          "bytes": 68681,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-14",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-14.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "ea2ef1cb033e9cb1d3e40b03ddd442ad059ffef2b428e229a902bbc653d5bd86",
+          "bytes": 62532,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "run_id": "9c431cd83d8940608bc68eaf64162870",
+      "stored_rows": 64800,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-15",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-15.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "19da1082d8d1d64b38418ea0d056d3938b71c518da7cc8b7e235b7fa43401f55",
+          "bytes": 72971,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-15",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-15.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "a5c930ed3185c58ca3f55d03ac24a08af3666eee8e8e362c7a606794b99d4f2b",
+          "bytes": 69200,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-15",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-15.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "106e8b14d72a962a4309e45c81a87250b551105c13d25269bc05aa229d6b0601",
+          "bytes": 63236,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "run_id": "9af1b9f782eb469a8bb2917db0dc30cf",
+      "stored_rows": 69120,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-16",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-16.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "fe3d7652d8639e35c3a8327e75833570a0ee3ef5d0cf5c22145af492aff179c4",
+          "bytes": 72958,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-16",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-16.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "23362d60ccbc2daf926c3e27dee03804797f9a2167b5b204b3d1662e3e9a68a0",
+          "bytes": 69414,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-16",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-16.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "cccde67851d8a424ae72a72b09092488427cf175f1bd72994f63d837913e24b8",
+          "bytes": 64344,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "run_id": "864073b924ab48aaaf91cb348044f804",
+      "stored_rows": 73440,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-17",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-17.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "9e65d2c6706f256eea3ae63abdc5ade1a2fcb22869811c34d3b410f20132017c",
+          "bytes": 73814,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-17",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-17.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "89958681f475bd04d9e8749cb904055cabe62ea2a5fa13f4b3bc16200e4c3ab7",
+          "bytes": 69467,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-17",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-17.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "43de42207f48b22299a7df5f9e5118a1f72bca36ddc41d12df9db51798a57e3c",
+          "bytes": 64163,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "run_id": "42b797a05bbf4e8c9a1d0d40c7116fd4",
+      "stored_rows": 77760,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-18",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-18.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "89b001c8ee5d6e31cba9859d21dfdd1b39e14cfa983840a01d3015a2fc1dd7d2",
+          "bytes": 72881,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-18",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-18.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "2260e8ef9841ed4492d82ac86d3ecceda51dd57af23164d33777e635bf410477",
+          "bytes": 70383,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-18",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-18.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "1253edb9aaf49807840e9a964f464001ca306c1820ef9e67df4e6a504676e1a3",
+          "bytes": 68480,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "run_id": "fabf8a792b23471a9ab00be6872d9ff2",
+      "stored_rows": 82080,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-19",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-19.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "022ac7333d83a63fe3c30e0aa99acb52126da26c88456810d9e3c5cf31e52d41",
+          "bytes": 74383,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-19",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-19.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "2107bff772cb797e41165bdf34a065e7dfbfed851808a261ef4f74eb1f8cba6a",
+          "bytes": 72156,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-19",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-19.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "7cf8fb4739af3b64fde342c42fa022eb78e7c645d705befd5e83fce54f38c9c9",
+          "bytes": 69916,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "run_id": "bf2c180f8a2d4a678665381cd23f2c1b",
+      "stored_rows": 86400,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-20",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-20.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "bfeaf68fd5c33378eb2d7e03d3dc33ed3a8c35690eb588a26cf86394c39503c8",
+          "bytes": 77446,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-20",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-20.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "46bb43f3426acfb2363b2795a31c2993d2ad8ade21241080c64a6e75859663a6",
+          "bytes": 72397,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-20",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-20.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "e33f7ac222fe51dc4ba85601a3ac4ef9ed1a373fa9d332fede764154bffd6f80",
+          "bytes": 68992,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-21",
+      "run_id": "3ec91cc4ea474ae88ecd56a772f7b4e1",
+      "stored_rows": 90720,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-21",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-21.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "3d83ca09ea50d24d16b3a7ff541bfd2ad8874f3e5a19189f48926b16441292c4",
+          "bytes": 75752,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-21",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-21.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "452c3f5ea82f9feadaec481a21417bea1fb95f410476ccb32e64f284e84abe09",
+          "bytes": 70241,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-21",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-21.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "2ca53a14a0430399f9aaf77ec80a20a4ba248d3cb5e38ded748ad54e0f2aa6d5",
+          "bytes": 67078,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "run_id": "09226ae7fdaf4ab6b9c1dbecbacd5bf6",
+      "stored_rows": 95040,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-22",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-22.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "34bfd7f2e5daabbd9cc9cd1a1d3d133797bb577a6d127de60f0b1a2433be6427",
+          "bytes": 73151,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-22",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-22.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "57774f4b1b42fd667ba943a502caa5e4157d2bcb269f1c634977a408516230a7",
+          "bytes": 68651,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-22",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-22.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "d26e011087bbbe23d08cdbaa933cbcc0506dc7cfd73007f4151c9765179e2d82",
+          "bytes": 66167,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "run_id": "44d28f2378e64ad8b54185aff0d8b6b0",
+      "stored_rows": 99360,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-23",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-23.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "0dc628a48283eca2b210b2d65db0bc45b3871725e9a2203ca60886eeb9e2b58c",
+          "bytes": 75058,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-23",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-23.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "fc7fd17ef4e978b6ccff9c45e34a94a2403b92dca091dfc7b2b6399dc46f5e25",
+          "bytes": 70132,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-23",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-23.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8b67bee747bc6aec0854260604264a83b827b1f08b94eea97e63b65892cb67f6",
+          "bytes": 66265,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-24",
+      "run_id": "50fd7719e4a5495f8a66b5ce78629974",
+      "stored_rows": 103680,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-24",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-24.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "f62101c77ec873cc39ffc5ca4f2c102c81edae5781a1ec4e05f71c78d6c0041a",
+          "bytes": 73172,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-24",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-24.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "61f8e5d7e6e626b4984a33b036d9f88d64d2b209d42ae45e9bcc10205388504a",
+          "bytes": 69416,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-24",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-24.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "517edb87c63be5e3a4943fad6fce18068473b130808a725fde31dce7d3a7a519",
+          "bytes": 65823,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "run_id": "b2c3598825124b7a80073f36924f633b",
+      "stored_rows": 108000,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-25",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-25.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "2c0d57289c7e9a3eb9c943cacbc72fc8153c82a4818c82204164ce0fa48769b0",
+          "bytes": 69163,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-25",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-25.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "3a27f835285868a2c542bc05a0b66b5a0433245eaf7bc3103fc7b9877d15ffca",
+          "bytes": 66680,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-25",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-25.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "b64b38772feca59cce7a861155732bf38a6d16396a230d1a3e4d4e7e736308f1",
+          "bytes": 64322,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "run_id": "3ab1380863e3411cbdb313ff61700784",
+      "stored_rows": 112320,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-26",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-26.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "3aef528afa173f72156ecfbd14066ff722a9108511f3d1072c69a5d69472ee91",
+          "bytes": 67725,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-26",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-26.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8393d058391a656545d973bcd2f6b822bd201fc34931a06871460e989ebc6409",
+          "bytes": 66479,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-26",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-26.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "b9a7a3985198afef87e978d2f50a45a132168b944afdefcbaa1537f0335fe2f0",
+          "bytes": 63605,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "run_id": "d295d82682254841b2fd164fa10b4ceb",
+      "stored_rows": 116640,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-27",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-27.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "f7b5392902502854d9484cd75949ea8045f56e91aa01cf321f79bed71f9e6266",
+          "bytes": 75250,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-27",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-27.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "1137d30d577e6c898c98621f137fa30668b8bc9892488251d7437b43f36d4e51",
+          "bytes": 71227,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-27",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-27.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "85cf8075adfcf4a91250a0f40fa78ed34f752efe2c9004789275e146b38d00e1",
+          "bytes": 66949,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-28",
+      "run_id": "545e0ad2f8624747ad59137ff7030364",
+      "stored_rows": 120960,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-28",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-28.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "5b5f3671c679c2b4f0e0b4308247ab94018834ff35b3dc179497e1864b62074a",
+          "bytes": 73472,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-28",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-28.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "c2c748967136b8fcfb90aaacff73092cad46af5bd87b7ec15a598c6a7e4e49ed",
+          "bytes": 68936,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-28",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-28.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "20f11970397a21840a63855366cded9e77842edc3e74cc500b361ef34b32b051",
+          "bytes": 64601,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "run_id": "059327cb32ae42d281861aee9834b206",
+      "stored_rows": 125280,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-29",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-29.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "8a4a979eff1c397e00cb7a89b7262bf03cd0f2dba81b711975b9c796dc5f44de",
+          "bytes": 72573,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-29",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-29.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "fae05b2bb37973778b6361b700230cd63cfae35dd8f5d674be78e0fc70271411",
+          "bytes": 68657,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-29",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-29.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "90c3a26b592aeca202e77e98f633e2072b7dd851db54ceb8153a6aece0f89551",
+          "bytes": 64262,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "run_id": "d455c97ce79f4861ad44c5c90b8a8161",
+      "stored_rows": 129600,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-30",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-30.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "f2a7b11c730e6bbe36ef2f1b32cadeb5b8a7ebbc64bb52f40d2d53acdb28cdc1",
+          "bytes": 72200,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-30",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-30.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "c0c2d22344fc46687f425271ce384a3c3268f131e687670690a4b7a82d46635e",
+          "bytes": 68525,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-30",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-30.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "7542262a44a2a4552faeddb487e4e2602e503deef19df7b9b90b0014e4a82592",
+          "bytes": 63801,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "run_id": "bafe1f8a38464d71bc7d284528ec71cb",
+      "stored_rows": 133920,
+      "sources": [
+        {
+          "symbol": "BTCUSDT",
+          "day": "2025-01-31",
+          "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-01-31.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "4630db6bb661bc08a10176852bfed816877ed63b67bee03ced4c8ed5a54fc0c5",
+          "bytes": 72286,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "ETHUSDT",
+          "day": "2025-01-31",
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-01-31.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "c1011545ca675fea29e8ab94a570c3217ca664de7746cb34aa15201be2f1a8cc",
+          "bytes": 70113,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        },
+        {
+          "symbol": "SOLUSDT",
+          "day": "2025-01-31",
+          "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2025-01-31.zip",
+          "timestamp_unit": "us",
+          "expected_minutes": 1440,
+          "checksum_status": "verified",
+          "validation": "validated",
+          "row_counts": {
+            "input_rows": 1440,
+            "valid_unique_rows": 1440,
+            "duplicate_rows": 0,
+            "rejected_rows": 0
+          },
+          "sha256": "ae43b2f8ebdc795eb6c193d387d8d8ee9f3f71c26ccda4cb41ab61105b93daf6",
+          "bytes": 63475,
+          "accepted": 1440,
+          "duplicates": 0,
+          "checksum_bytes": 91
+        }
+      ]
+    }
+  ]
+}
