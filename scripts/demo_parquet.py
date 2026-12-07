@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import sys
 import time
 import tracemalloc
 from datetime import UTC, datetime
@@ -14,6 +15,14 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from marketpulse.parquet import SCHEMA, configure, export_partitioned, validate_export
+
+
+def peak_linux_rss_bytes() -> int | None:
+    if not sys.platform.startswith("linux"):
+        return None
+    import resource
+
+    return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024
 
 
 def demonstrate() -> dict:
@@ -60,8 +69,10 @@ def demonstrate() -> dict:
             "audit": audit,
             "elapsed_seconds": round(elapsed, 3),
             "python_tracemalloc_peak_bytes": peak,
+            "linux_process_peak_rss_bytes": peak_linux_rss_bytes(),
             "python_peak_budget_bytes": 8 * 1024**2,
             "limits": "Tracemalloc excludes DuckDB/native allocations and source creation. "
+            "Linux process peak RSS includes native allocations and setup. "
             "256MB is DuckDB's buffer setting, not an RSS/process cap. Single-run elapsed time "
             "is not a throughput benchmark. No source downloads, ingestion-month "
             "or dlt resource claim.",
