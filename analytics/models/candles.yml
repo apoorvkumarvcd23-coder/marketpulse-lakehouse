@@ -1,0 +1,38 @@
+version: 2
+sources:
+  - name: published
+    database: trusted_snapshot
+    schema: marketpulse_data
+    description: Typed candles from the selected immutable MarketPulse snapshot.
+    tables:
+      - name: typed_candles
+        columns:
+          - name: symbol
+            data_tests: [not_null]
+          - name: open_time
+            data_tests: [not_null]
+models:
+  - name: stg_candles
+    description: One typed UTC minute candle per symbol, interval and opening time.
+    columns:
+      - name: symbol
+        data_tests: [not_null]
+      - name: interval
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['1m']
+      - name: open_time
+        data_tests: [not_null]
+      - name: trade_date
+        data_tests: [not_null]
+      - name: close
+        data_tests: [not_null]
+  - name: daily_market
+    description: UTC symbol/day rollup. Returns span observed endpoints. Volatility uses adjacent within-day minute pairs and remains null for insufficient coverage.
+    columns:
+      - name: latest_candle_at
+        data_tests: [not_null]
+      - name: latest_ingested_at
+        data_tests: [not_null]

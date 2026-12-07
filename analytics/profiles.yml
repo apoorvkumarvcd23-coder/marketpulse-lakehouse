@@ -1,0 +1,12 @@
+marketpulse_analytics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('MARKETPULSE_DBT_OUTPUT') }}"
+      schema: analytics
+      threads: 1
+      attach:
+        - path: "{{ env_var('MARKETPULSE_DBT_SOURCE') }}"
+          alias: trusted_snapshot
+          read_only: true

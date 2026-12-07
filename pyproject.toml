@@ -20,6 +20,10 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
+analytics = [
+    "dbt-core>=1.11,<1.12",
+    "dbt-duckdb>=1.10,<1.12",
+]
 dev = [
     "playwright==1.56.0",
     "pytest>=8.3",
