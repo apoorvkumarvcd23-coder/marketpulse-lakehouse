@@ -1,0 +1,2001 @@
+{
+  "source_commit": "106353b077884fa0db7db09a3861f8114c1dabc9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13",
+  "duckdb": "1.5.5",
+  "threads": 1,
+  "synthetic_rows": 133920,
+  "csv_sha256": "a603043638ee0ba61bca491ad1e777a5db30a496930cac0f4a543821cd24afff",
+  "csv_bytes": 7353183,
+  "parquet_partitions": 93,
+  "parquet_bytes": 1553307,
+  "full_row_equality": true,
+  "pairs": 180,
+  "query_results_equal": true,
+  "csv_median_ms": 424.60485,
+  "parquet_median_ms": 16.699550000000002,
+  "median_latency_reduction_pct": 96.0670373878207,
+  "observations": [
+    {
+      "round": 1,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 11.206,
+      "csv_ms": 435.7768
+    },
+    {
+      "round": 1,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 436.7032,
+      "parquet_ms": 17.4086
+    },
+    {
+      "round": 1,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.4593,
+      "csv_ms": 434.0669
+    },
+    {
+      "round": 1,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.5212,
+      "parquet_ms": 17.1755
+    },
+    {
+      "round": 1,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.974,
+      "csv_ms": 429.6785
+    },
+    {
+      "round": 1,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.5966,
+      "parquet_ms": 21.693
+    },
+    {
+      "round": 1,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.9247,
+      "csv_ms": 427.8324
+    },
+    {
+      "round": 1,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 432.2128,
+      "parquet_ms": 22.2941
+    },
+    {
+      "round": 1,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 21.5216,
+      "csv_ms": 439.5046
+    },
+    {
+      "round": 1,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.0309,
+      "parquet_ms": 18.1799
+    },
+    {
+      "round": 1,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.2474,
+      "csv_ms": 421.7969
+    },
+    {
+      "round": 1,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 437.7754,
+      "parquet_ms": 19.5039
+    },
+    {
+      "round": 1,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.362,
+      "csv_ms": 424.4615
+    },
+    {
+      "round": 1,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 431.2845,
+      "parquet_ms": 18.2643
+    },
+    {
+      "round": 1,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.175,
+      "csv_ms": 427.8304
+    },
+    {
+      "round": 2,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.5598,
+      "parquet_ms": 17.6175
+    },
+    {
+      "round": 2,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.8092,
+      "csv_ms": 410.2558
+    },
+    {
+      "round": 2,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 425.5683,
+      "parquet_ms": 16.0525
+    },
+    {
+      "round": 2,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.943,
+      "csv_ms": 427.9529
+    },
+    {
+      "round": 2,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 427.0234,
+      "parquet_ms": 16.393
+    },
+    {
+      "round": 2,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.8478,
+      "csv_ms": 437.8558
+    },
+    {
+      "round": 2,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 429.8531,
+      "parquet_ms": 16.3183
+    },
+    {
+      "round": 2,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.2064,
+      "csv_ms": 430.1345
+    },
+    {
+      "round": 2,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 428.3526,
+      "parquet_ms": 16.6817
+    },
+    {
+      "round": 2,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.8869,
+      "csv_ms": 437.9774
+    },
+    {
+      "round": 2,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 427.3583,
+      "parquet_ms": 23.9279
+    },
+    {
+      "round": 2,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 20.0369,
+      "csv_ms": 432.4137
+    },
+    {
+      "round": 2,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 428.2979,
+      "parquet_ms": 16.6123
+    },
+    {
+      "round": 2,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.7454,
+      "csv_ms": 428.3219
+    },
+    {
+      "round": 2,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.4156,
+      "parquet_ms": 16.6231
+    },
+    {
+      "round": 3,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 14.9958,
+      "csv_ms": 428.6357
+    },
+    {
+      "round": 3,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.163,
+      "parquet_ms": 17.0254
+    },
+    {
+      "round": 3,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.1168,
+      "csv_ms": 410.5759
+    },
+    {
+      "round": 3,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 408.9154,
+      "parquet_ms": 16.3306
+    },
+    {
+      "round": 3,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.051,
+      "csv_ms": 414.9845
+    },
+    {
+      "round": 3,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 418.4533,
+      "parquet_ms": 17.3079
+    },
+    {
+      "round": 3,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.2342,
+      "csv_ms": 426.178
+    },
+    {
+      "round": 3,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.394,
+      "parquet_ms": 18.174
+    },
+    {
+      "round": 3,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.0922,
+      "csv_ms": 426.7223
+    },
+    {
+      "round": 3,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 418.3035,
+      "parquet_ms": 16.4389
+    },
+    {
+      "round": 3,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.9492,
+      "csv_ms": 422.0198
+    },
+    {
+      "round": 3,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 452.5187,
+      "parquet_ms": 18.5207
+    },
+    {
+      "round": 3,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.7348,
+      "csv_ms": 427.2097
+    },
+    {
+      "round": 3,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 422.1626,
+      "parquet_ms": 17.1023
+    },
+    {
+      "round": 3,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 29.0555,
+      "csv_ms": 412.5131
+    },
+    {
+      "round": 4,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 419.3283,
+      "parquet_ms": 17.4485
+    },
+    {
+      "round": 4,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.0499,
+      "csv_ms": 412.1967
+    },
+    {
+      "round": 4,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 417.2172,
+      "parquet_ms": 16.7935
+    },
+    {
+      "round": 4,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.4665,
+      "csv_ms": 405.3693
+    },
+    {
+      "round": 4,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.5741,
+      "parquet_ms": 16.5322
+    },
+    {
+      "round": 4,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.3058,
+      "csv_ms": 424.0347
+    },
+    {
+      "round": 4,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.5144,
+      "parquet_ms": 16.835
+    },
+    {
+      "round": 4,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.3606,
+      "csv_ms": 413.3837
+    },
+    {
+      "round": 4,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 437.9009,
+      "parquet_ms": 17.2042
+    },
+    {
+      "round": 4,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.6753,
+      "csv_ms": 434.87
+    },
+    {
+      "round": 4,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.7106,
+      "parquet_ms": 17.9832
+    },
+    {
+      "round": 4,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.053,
+      "csv_ms": 424.6442
+    },
+    {
+      "round": 4,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 433.6977,
+      "parquet_ms": 16.5394
+    },
+    {
+      "round": 4,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.5837,
+      "csv_ms": 429.2408
+    },
+    {
+      "round": 4,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.8388,
+      "parquet_ms": 16.5987
+    },
+    {
+      "round": 5,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.9656,
+      "csv_ms": 424.3387
+    },
+    {
+      "round": 5,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 424.4615,
+      "parquet_ms": 18.962
+    },
+    {
+      "round": 5,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.0442,
+      "csv_ms": 419.6771
+    },
+    {
+      "round": 5,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.639,
+      "parquet_ms": 19.5223
+    },
+    {
+      "round": 5,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.2563,
+      "csv_ms": 417.798
+    },
+    {
+      "round": 5,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 410.632,
+      "parquet_ms": 16.3874
+    },
+    {
+      "round": 5,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.945,
+      "csv_ms": 415.3844
+    },
+    {
+      "round": 5,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.3832,
+      "parquet_ms": 16.9427
+    },
+    {
+      "round": 5,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.9376,
+      "csv_ms": 430.0747
+    },
+    {
+      "round": 5,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 422.0673,
+      "parquet_ms": 16.2668
+    },
+    {
+      "round": 5,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.0955,
+      "csv_ms": 428.3329
+    },
+    {
+      "round": 5,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.3003,
+      "parquet_ms": 17.9868
+    },
+    {
+      "round": 5,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.0174,
+      "csv_ms": 420.9756
+    },
+    {
+      "round": 5,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 425.9931,
+      "parquet_ms": 17.5803
+    },
+    {
+      "round": 5,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.0199,
+      "csv_ms": 425.6387
+    },
+    {
+      "round": 6,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 434.4809,
+      "parquet_ms": 16.8497
+    },
+    {
+      "round": 6,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.3811,
+      "csv_ms": 429.5966
+    },
+    {
+      "round": 6,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 427.2303,
+      "parquet_ms": 16.7416
+    },
+    {
+      "round": 6,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.8592,
+      "csv_ms": 441.0171
+    },
+    {
+      "round": 6,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 433.8437,
+      "parquet_ms": 16.5016
+    },
+    {
+      "round": 6,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.1368,
+      "csv_ms": 438.3294
+    },
+    {
+      "round": 6,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.4725,
+      "parquet_ms": 10.188
+    },
+    {
+      "round": 6,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 9.5247,
+      "csv_ms": 431.1557
+    },
+    {
+      "round": 6,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.2415,
+      "parquet_ms": 16.0915
+    },
+    {
+      "round": 6,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.1128,
+      "csv_ms": 425.4412
+    },
+    {
+      "round": 6,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.0815,
+      "parquet_ms": 17.6489
+    },
+    {
+      "round": 6,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.7011,
+      "csv_ms": 420.7544
+    },
+    {
+      "round": 6,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 429.0562,
+      "parquet_ms": 15.8055
+    },
+    {
+      "round": 6,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.088,
+      "csv_ms": 434.5867
+    },
+    {
+      "round": 6,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 422.0506,
+      "parquet_ms": 16.037
+    },
+    {
+      "round": 7,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.77,
+      "csv_ms": 424.5655
+    },
+    {
+      "round": 7,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.0227,
+      "parquet_ms": 16.3046
+    },
+    {
+      "round": 7,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.9467,
+      "csv_ms": 430.0644
+    },
+    {
+      "round": 7,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 428.4258,
+      "parquet_ms": 17.0784
+    },
+    {
+      "round": 7,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.7091,
+      "csv_ms": 441.1654
+    },
+    {
+      "round": 7,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 432.4275,
+      "parquet_ms": 16.6757
+    },
+    {
+      "round": 7,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.7066,
+      "csv_ms": 432.6437
+    },
+    {
+      "round": 7,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 437.3517,
+      "parquet_ms": 17.6048
+    },
+    {
+      "round": 7,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.0983,
+      "csv_ms": 431.8227
+    },
+    {
+      "round": 7,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 431.7719,
+      "parquet_ms": 16.3006
+    },
+    {
+      "round": 7,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.7344,
+      "csv_ms": 431.6105
+    },
+    {
+      "round": 7,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.9401,
+      "parquet_ms": 16.623
+    },
+    {
+      "round": 7,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.3829,
+      "csv_ms": 416.8813
+    },
+    {
+      "round": 7,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.9142,
+      "parquet_ms": 16.4931
+    },
+    {
+      "round": 7,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.6203,
+      "csv_ms": 424.1556
+    },
+    {
+      "round": 8,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 429.5329,
+      "parquet_ms": 16.5336
+    },
+    {
+      "round": 8,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.2647,
+      "csv_ms": 423.129
+    },
+    {
+      "round": 8,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 424.7199,
+      "parquet_ms": 17.4075
+    },
+    {
+      "round": 8,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.96,
+      "csv_ms": 422.2759
+    },
+    {
+      "round": 8,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.3062,
+      "parquet_ms": 18.7927
+    },
+    {
+      "round": 8,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.9455,
+      "csv_ms": 427.2561
+    },
+    {
+      "round": 8,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 422.6565,
+      "parquet_ms": 16.5955
+    },
+    {
+      "round": 8,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.0761,
+      "csv_ms": 421.2469
+    },
+    {
+      "round": 8,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 421.1927,
+      "parquet_ms": 16.5037
+    },
+    {
+      "round": 8,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.8388,
+      "csv_ms": 420.2887
+    },
+    {
+      "round": 8,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 418.1259,
+      "parquet_ms": 17.1371
+    },
+    {
+      "round": 8,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.9911,
+      "csv_ms": 415.7803
+    },
+    {
+      "round": 8,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.3312,
+      "parquet_ms": 17.5024
+    },
+    {
+      "round": 8,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.4407,
+      "csv_ms": 405.9187
+    },
+    {
+      "round": 8,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.4142,
+      "parquet_ms": 16.0973
+    },
+    {
+      "round": 9,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.0617,
+      "csv_ms": 416.1813
+    },
+    {
+      "round": 9,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 415.2417,
+      "parquet_ms": 17.172
+    },
+    {
+      "round": 9,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.288,
+      "csv_ms": 415.4722
+    },
+    {
+      "round": 9,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 421.2432,
+      "parquet_ms": 16.3331
+    },
+    {
+      "round": 9,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.9534,
+      "csv_ms": 423.272
+    },
+    {
+      "round": 9,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.9368,
+      "parquet_ms": 18.1937
+    },
+    {
+      "round": 9,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.9901,
+      "csv_ms": 416.4457
+    },
+    {
+      "round": 9,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 417.1909,
+      "parquet_ms": 17.5978
+    },
+    {
+      "round": 9,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.0758,
+      "csv_ms": 423.0063
+    },
+    {
+      "round": 9,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 419.5387,
+      "parquet_ms": 17.3189
+    },
+    {
+      "round": 9,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.536,
+      "csv_ms": 419.3467
+    },
+    {
+      "round": 9,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 414.3658,
+      "parquet_ms": 18.9123
+    },
+    {
+      "round": 9,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.8746,
+      "csv_ms": 419.5114
+    },
+    {
+      "round": 9,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 425.2862,
+      "parquet_ms": 16.2511
+    },
+    {
+      "round": 9,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.1131,
+      "csv_ms": 423.5716
+    },
+    {
+      "round": 10,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 422.0249,
+      "parquet_ms": 15.8914
+    },
+    {
+      "round": 10,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 14.4645,
+      "csv_ms": 432.8358
+    },
+    {
+      "round": 10,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 424.4552,
+      "parquet_ms": 16.9297
+    },
+    {
+      "round": 10,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.6604,
+      "csv_ms": 405.2462
+    },
+    {
+      "round": 10,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.24,
+      "parquet_ms": 17.2675
+    },
+    {
+      "round": 10,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.9763,
+      "csv_ms": 435.4223
+    },
+    {
+      "round": 10,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 433.2586,
+      "parquet_ms": 17.0336
+    },
+    {
+      "round": 10,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.0432,
+      "csv_ms": 413.0678
+    },
+    {
+      "round": 10,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 428.2089,
+      "parquet_ms": 16.6361
+    },
+    {
+      "round": 10,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.2935,
+      "csv_ms": 427.1818
+    },
+    {
+      "round": 10,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 439.1362,
+      "parquet_ms": 16.9508
+    },
+    {
+      "round": 10,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.5151,
+      "csv_ms": 421.0979
+    },
+    {
+      "round": 10,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.7286,
+      "parquet_ms": 15.851
+    },
+    {
+      "round": 10,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 22.7732,
+      "csv_ms": 428.8835
+    },
+    {
+      "round": 10,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 423.7308,
+      "parquet_ms": 15.6764
+    },
+    {
+      "round": 11,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.3542,
+      "csv_ms": 416.4815
+    },
+    {
+      "round": 11,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.3163,
+      "parquet_ms": 16.7076
+    },
+    {
+      "round": 11,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.6828,
+      "csv_ms": 427.2149
+    },
+    {
+      "round": 11,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 428.1231,
+      "parquet_ms": 12.4702
+    },
+    {
+      "round": 11,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 9.8125,
+      "csv_ms": 427.3194
+    },
+    {
+      "round": 11,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 416.1056,
+      "parquet_ms": 16.8146
+    },
+    {
+      "round": 11,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.4919,
+      "csv_ms": 426.0788
+    },
+    {
+      "round": 11,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.6824,
+      "parquet_ms": 16.3336
+    },
+    {
+      "round": 11,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.0085,
+      "csv_ms": 423.2855
+    },
+    {
+      "round": 11,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 425.4347,
+      "parquet_ms": 18.2375
+    },
+    {
+      "round": 11,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.9653,
+      "csv_ms": 418.6614
+    },
+    {
+      "round": 11,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 424.4391,
+      "parquet_ms": 16.1955
+    },
+    {
+      "round": 11,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.7974,
+      "csv_ms": 423.1857
+    },
+    {
+      "round": 11,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 429.3865,
+      "parquet_ms": 16.8568
+    },
+    {
+      "round": 11,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.8925,
+      "csv_ms": 425.8758
+    },
+    {
+      "round": 12,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 444.2731,
+      "parquet_ms": 16.6915
+    },
+    {
+      "round": 12,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.2219,
+      "csv_ms": 431.9364
+    },
+    {
+      "round": 12,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.9217,
+      "parquet_ms": 17.0849
+    },
+    {
+      "round": 12,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.6024,
+      "csv_ms": 426.902
+    },
+    {
+      "round": 12,
+      "symbol": "BTCUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 430.0674,
+      "parquet_ms": 16.9302
+    },
+    {
+      "round": 12,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 15.3285,
+      "csv_ms": 419.729
+    },
+    {
+      "round": 12,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 410.3578,
+      "parquet_ms": 16.3748
+    },
+    {
+      "round": 12,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.4966,
+      "csv_ms": 409.817
+    },
+    {
+      "round": 12,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 424.9361,
+      "parquet_ms": 16.8541
+    },
+    {
+      "round": 12,
+      "symbol": "ETHUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 16.8702,
+      "csv_ms": 409.1183
+    },
+    {
+      "round": 12,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-01",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.3218,
+      "parquet_ms": 17.7312
+    },
+    {
+      "round": 12,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-08",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 18.6286,
+      "csv_ms": 415.6
+    },
+    {
+      "round": 12,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-15",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 420.3835,
+      "parquet_ms": 16.6091
+    },
+    {
+      "round": 12,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-22",
+      "order": [
+        "parquet",
+        "csv"
+      ],
+      "parquet_ms": 17.7089,
+      "csv_ms": 419.9048
+    },
+    {
+      "round": 12,
+      "symbol": "SOLUSDT",
+      "day": "2025-01-31",
+      "order": [
+        "csv",
+        "parquet"
+      ],
+      "csv_ms": 426.4443,
+      "parquet_ms": 16.9569
+    }
+  ],
+  "scope": "Warm local DuckDB scans of one CSV versus Hive-partitioned Parquet. Excludes ingest, format conversion, cold OS cache and dashboard/network time."
+}
