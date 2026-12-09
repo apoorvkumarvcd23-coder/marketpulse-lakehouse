@@ -200,6 +200,31 @@ batch.run_batch(date(2024,1,2),root=Path(sys.argv[1]),fixture_dir=Path(sys.argv[
     assert {p: sha256_file(p) for p in inventory} == inventory
 
 
+def test_chart_cli_reads_only_the_requested_published_partition(tmp_path, capsys):
+    from marketpulse.cli import main
+
+    day = date(2024, 1, 1)
+    root, fixtures = tmp_path / "batch", tmp_path / "fixture"
+    batch.create_fixture(fixtures, day)
+    batch.run_batch(day, root=root, fixture_dir=fixtures)
+    parquet = batch.current_snapshot(root) / "parquet"
+    arguments = [
+        "chart-parquet",
+        "--parquet-root",
+        str(parquet),
+        "--date",
+        str(day),
+        "--symbol",
+        "ETHUSDT",
+    ]
+    assert main(arguments) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert len(rows) == 3
+    assert rows[0]["open_time"] == "2024-01-01 00:00:00+00:00"
+    assert main([*arguments, "--start-hour", "1", "--end-hour", "2"]) == 0
+    assert json.loads(capsys.readouterr().out) == []
+
+
 def test_dashboard_empty_error_and_filtered_snapshot(tmp_path, monkeypatch):
     root, fixtures = tmp_path / "batch", tmp_path / "fixture"
     monkeypatch.setenv("MARKETPULSE_BATCH_ROOT", str(root))

@@ -1,0 +1,1540 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "duckdb": "1.5.5",
+  "threads": 1,
+  "rows": 388800,
+  "partitions": 270,
+  "paired_cases": 108,
+  "summary": {
+    "warehouse": {
+      "median_ms": 4.69775,
+      "p95_ms": 8.2069
+    },
+    "sorted_parquet": {
+      "median_ms": 24.43355,
+      "p95_ms": 37.0434
+    },
+    "hive_glob": {
+      "median_ms": 60.74705,
+      "p95_ms": 94.2308
+    },
+    "direct": {
+      "median_ms": 6.156499999999999,
+      "p95_ms": 9.1721
+    }
+  },
+  "samples_ms": [
+    {
+      "round": 1,
+      "case": 0,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 42.703,
+      "hive_glob": 70.7052,
+      "direct": 8.4267,
+      "warehouse": 8.5388
+    },
+    {
+      "round": 1,
+      "case": 1,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 82.5578,
+      "direct": 6.5018,
+      "warehouse": 8.2069,
+      "sorted_parquet": 46.5853
+    },
+    {
+      "round": 1,
+      "case": 2,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.7358,
+      "warehouse": 5.0081,
+      "sorted_parquet": 28.711,
+      "hive_glob": 98.0085
+    },
+    {
+      "round": 1,
+      "case": 3,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 8.5361,
+      "sorted_parquet": 45.1891,
+      "hive_glob": 96.3916,
+      "direct": 9.0831
+    },
+    {
+      "round": 1,
+      "case": 4,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 35.0275,
+      "hive_glob": 88.1087,
+      "direct": 4.9067,
+      "warehouse": 7.8684
+    },
+    {
+      "round": 1,
+      "case": 5,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 114.5884,
+      "direct": 7.8098,
+      "warehouse": 4.5699,
+      "sorted_parquet": 36.026
+    },
+    {
+      "round": 1,
+      "case": 6,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 9.8162,
+      "warehouse": 6.2459,
+      "sorted_parquet": 29.9634,
+      "hive_glob": 76.1973
+    },
+    {
+      "round": 1,
+      "case": 7,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.1462,
+      "sorted_parquet": 24.0176,
+      "hive_glob": 70.3832,
+      "direct": 5.5004
+    },
+    {
+      "round": 1,
+      "case": 8,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 28.4669,
+      "hive_glob": 70.1578,
+      "direct": 6.2731,
+      "warehouse": 4.1091
+    },
+    {
+      "round": 2,
+      "case": 0,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 73.8571,
+      "direct": 8.4855,
+      "warehouse": 6.4744,
+      "sorted_parquet": 29.4764
+    },
+    {
+      "round": 2,
+      "case": 1,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 10.1842,
+      "warehouse": 4.8371,
+      "sorted_parquet": 33.1845,
+      "hive_glob": 80.9267
+    },
+    {
+      "round": 2,
+      "case": 2,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.4579,
+      "sorted_parquet": 30.5758,
+      "hive_glob": 70.0487,
+      "direct": 6.6701
+    },
+    {
+      "round": 2,
+      "case": 3,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 34.9617,
+      "hive_glob": 78.6073,
+      "direct": 8.0636,
+      "warehouse": 5.6608
+    },
+    {
+      "round": 2,
+      "case": 4,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 71.924,
+      "direct": 5.4779,
+      "warehouse": 4.2442,
+      "sorted_parquet": 30.1587
+    },
+    {
+      "round": 2,
+      "case": 5,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.3163,
+      "warehouse": 4.7857,
+      "sorted_parquet": 43.6966,
+      "hive_glob": 78.9442
+    },
+    {
+      "round": 2,
+      "case": 6,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 11.6504,
+      "sorted_parquet": 37.0434,
+      "hive_glob": 71.4888,
+      "direct": 7.0292
+    },
+    {
+      "round": 2,
+      "case": 7,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 27.4933,
+      "hive_glob": 77.5096,
+      "direct": 6.4597,
+      "warehouse": 5.4848
+    },
+    {
+      "round": 2,
+      "case": 8,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 80.2533,
+      "direct": 9.1721,
+      "warehouse": 7.1232,
+      "sorted_parquet": 34.3062
+    },
+    {
+      "round": 3,
+      "case": 0,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 9.3135,
+      "warehouse": 8.5643,
+      "sorted_parquet": 36.6485,
+      "hive_glob": 98.1035
+    },
+    {
+      "round": 3,
+      "case": 1,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 6.9919,
+      "sorted_parquet": 38.1077,
+      "hive_glob": 104.1607,
+      "direct": 7.1478
+    },
+    {
+      "round": 3,
+      "case": 2,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 29.0891,
+      "hive_glob": 68.9725,
+      "direct": 8.3522,
+      "warehouse": 5.2983
+    },
+    {
+      "round": 3,
+      "case": 3,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 72.9895,
+      "direct": 8.0253,
+      "warehouse": 6.7507,
+      "sorted_parquet": 31.9366
+    },
+    {
+      "round": 3,
+      "case": 4,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 6.2035,
+      "warehouse": 4.8947,
+      "sorted_parquet": 28.6404,
+      "hive_glob": 60.6736
+    },
+    {
+      "round": 3,
+      "case": 5,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.2847,
+      "sorted_parquet": 35.7404,
+      "hive_glob": 94.2308,
+      "direct": 8.4956
+    },
+    {
+      "round": 3,
+      "case": 6,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 34.3071,
+      "hive_glob": 79.4941,
+      "direct": 6.3586,
+      "warehouse": 7.8721
+    },
+    {
+      "round": 3,
+      "case": 7,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 56.7548,
+      "direct": 5.4548,
+      "warehouse": 3.7651,
+      "sorted_parquet": 23.5297
+    },
+    {
+      "round": 3,
+      "case": 8,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.2999,
+      "warehouse": 3.5511,
+      "sorted_parquet": 18.2372,
+      "hive_glob": 48.5177
+    },
+    {
+      "round": 4,
+      "case": 0,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 5.3431,
+      "sorted_parquet": 23.2069,
+      "hive_glob": 50.4635,
+      "direct": 5.7248
+    },
+    {
+      "round": 4,
+      "case": 1,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 19.0883,
+      "hive_glob": 47.7454,
+      "direct": 6.9501,
+      "warehouse": 4.6986
+    },
+    {
+      "round": 4,
+      "case": 2,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 79.1792,
+      "direct": 6.5267,
+      "warehouse": 4.1022,
+      "sorted_parquet": 22.6727
+    },
+    {
+      "round": 4,
+      "case": 3,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.7723,
+      "warehouse": 6.2889,
+      "sorted_parquet": 26.6973,
+      "hive_glob": 46.9531
+    },
+    {
+      "round": 4,
+      "case": 4,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.8533,
+      "sorted_parquet": 24.7633,
+      "hive_glob": 61.8177,
+      "direct": 6.2641
+    },
+    {
+      "round": 4,
+      "case": 5,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 29.0623,
+      "hive_glob": 58.3576,
+      "direct": 5.2705,
+      "warehouse": 4.4054
+    },
+    {
+      "round": 4,
+      "case": 6,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 66.4388,
+      "direct": 6.763,
+      "warehouse": 4.3703,
+      "sorted_parquet": 21.2165
+    },
+    {
+      "round": 4,
+      "case": 7,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.6312,
+      "warehouse": 5.0807,
+      "sorted_parquet": 36.9867,
+      "hive_glob": 73.6357
+    },
+    {
+      "round": 4,
+      "case": 8,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.2737,
+      "sorted_parquet": 26.2971,
+      "hive_glob": 55.1874,
+      "direct": 5.1996
+    },
+    {
+      "round": 5,
+      "case": 0,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 29.3298,
+      "hive_glob": 44.1906,
+      "direct": 4.9865,
+      "warehouse": 5.4685
+    },
+    {
+      "round": 5,
+      "case": 1,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 56.5921,
+      "direct": 4.0131,
+      "warehouse": 3.6694,
+      "sorted_parquet": 19.3449
+    },
+    {
+      "round": 5,
+      "case": 2,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.832,
+      "warehouse": 4.0341,
+      "sorted_parquet": 25.8727,
+      "hive_glob": 54.1198
+    },
+    {
+      "round": 5,
+      "case": 3,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 5.7909,
+      "sorted_parquet": 24.3701,
+      "hive_glob": 61.6349,
+      "direct": 7.1461
+    },
+    {
+      "round": 5,
+      "case": 4,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 21.6129,
+      "hive_glob": 52.6819,
+      "direct": 4.7701,
+      "warehouse": 3.3174
+    },
+    {
+      "round": 5,
+      "case": 5,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 64.4514,
+      "direct": 6.3497,
+      "warehouse": 4.052,
+      "sorted_parquet": 22.0527
+    },
+    {
+      "round": 5,
+      "case": 6,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 6.8131,
+      "warehouse": 5.0241,
+      "sorted_parquet": 25.0771,
+      "hive_glob": 64.3287
+    },
+    {
+      "round": 5,
+      "case": 7,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.2613,
+      "sorted_parquet": 20.031,
+      "hive_glob": 60.8205,
+      "direct": 6.2166
+    },
+    {
+      "round": 5,
+      "case": 8,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 23.3438,
+      "hive_glob": 71.7257,
+      "direct": 7.0862,
+      "warehouse": 5.0225
+    },
+    {
+      "round": 6,
+      "case": 0,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 80.1119,
+      "direct": 9.6872,
+      "warehouse": 5.8386,
+      "sorted_parquet": 30.2066
+    },
+    {
+      "round": 6,
+      "case": 1,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.7649,
+      "warehouse": 7.2373,
+      "sorted_parquet": 23.4966,
+      "hive_glob": 69.6235
+    },
+    {
+      "round": 6,
+      "case": 2,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.2749,
+      "sorted_parquet": 22.344,
+      "hive_glob": 45.4132,
+      "direct": 5.7008
+    },
+    {
+      "round": 6,
+      "case": 3,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 21.6004,
+      "hive_glob": 45.1563,
+      "direct": 6.8284,
+      "warehouse": 6.3342
+    },
+    {
+      "round": 6,
+      "case": 4,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 55.7338,
+      "direct": 4.8901,
+      "warehouse": 3.2495,
+      "sorted_parquet": 16.6179
+    },
+    {
+      "round": 6,
+      "case": 5,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.1166,
+      "warehouse": 4.1534,
+      "sorted_parquet": 21.6394,
+      "hive_glob": 55.3222
+    },
+    {
+      "round": 6,
+      "case": 6,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.9942,
+      "sorted_parquet": 28.442,
+      "hive_glob": 58.2484,
+      "direct": 5.6635
+    },
+    {
+      "round": 6,
+      "case": 7,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 18.7092,
+      "hive_glob": 49.7209,
+      "direct": 5.0702,
+      "warehouse": 3.8003
+    },
+    {
+      "round": 6,
+      "case": 8,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 43.9087,
+      "direct": 4.539,
+      "warehouse": 4.1505,
+      "sorted_parquet": 24.193
+    },
+    {
+      "round": 7,
+      "case": 0,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.9333,
+      "warehouse": 5.2979,
+      "sorted_parquet": 26.867,
+      "hive_glob": 72.3151
+    },
+    {
+      "round": 7,
+      "case": 1,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.9826,
+      "sorted_parquet": 20.1799,
+      "hive_glob": 62.6323,
+      "direct": 6.3087
+    },
+    {
+      "round": 7,
+      "case": 2,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 16.1529,
+      "hive_glob": 32.6067,
+      "direct": 3.3068,
+      "warehouse": 2.7582
+    },
+    {
+      "round": 7,
+      "case": 3,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 51.4714,
+      "direct": 7.9219,
+      "warehouse": 6.1965,
+      "sorted_parquet": 22.3704
+    },
+    {
+      "round": 7,
+      "case": 4,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 4.3714,
+      "warehouse": 4.2941,
+      "sorted_parquet": 21.032,
+      "hive_glob": 49.3172
+    },
+    {
+      "round": 7,
+      "case": 5,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.2389,
+      "sorted_parquet": 19.2406,
+      "hive_glob": 42.82,
+      "direct": 3.9627
+    },
+    {
+      "round": 7,
+      "case": 6,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 18.3235,
+      "hive_glob": 52.2144,
+      "direct": 6.3145,
+      "warehouse": 4.7291
+    },
+    {
+      "round": 7,
+      "case": 7,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 54.6403,
+      "direct": 4.3992,
+      "warehouse": 3.9847,
+      "sorted_parquet": 21.2292
+    },
+    {
+      "round": 7,
+      "case": 8,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.1741,
+      "warehouse": 3.9386,
+      "sorted_parquet": 25.7106,
+      "hive_glob": 58.2129
+    },
+    {
+      "round": 8,
+      "case": 0,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 6.0102,
+      "sorted_parquet": 23.5014,
+      "hive_glob": 47.7237,
+      "direct": 5.9507
+    },
+    {
+      "round": 8,
+      "case": 1,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 18.0578,
+      "hive_glob": 53.9709,
+      "direct": 4.5341,
+      "warehouse": 3.495
+    },
+    {
+      "round": 8,
+      "case": 2,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 53.0659,
+      "direct": 3.7886,
+      "warehouse": 3.664,
+      "sorted_parquet": 21.6478
+    },
+    {
+      "round": 8,
+      "case": 3,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.5089,
+      "warehouse": 6.8941,
+      "sorted_parquet": 25.9149,
+      "hive_glob": 49.7822
+    },
+    {
+      "round": 8,
+      "case": 4,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.5086,
+      "sorted_parquet": 18.9003,
+      "hive_glob": 52.7515,
+      "direct": 5.3004
+    },
+    {
+      "round": 8,
+      "case": 5,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 23.2075,
+      "hive_glob": 59.6842,
+      "direct": 5.568,
+      "warehouse": 3.1997
+    },
+    {
+      "round": 8,
+      "case": 6,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 73.743,
+      "direct": 6.3876,
+      "warehouse": 5.2395,
+      "sorted_parquet": 27.0123
+    },
+    {
+      "round": 8,
+      "case": 7,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.189,
+      "warehouse": 5.6983,
+      "sorted_parquet": 24.4745,
+      "hive_glob": 70.2674
+    },
+    {
+      "round": 8,
+      "case": 8,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.1947,
+      "sorted_parquet": 28.9012,
+      "hive_glob": 69.1983,
+      "direct": 6.1095
+    },
+    {
+      "round": 9,
+      "case": 0,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 24.3926,
+      "hive_glob": 62.877,
+      "direct": 6.964,
+      "warehouse": 6.3293
+    },
+    {
+      "round": 9,
+      "case": 1,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 79.6521,
+      "direct": 6.9077,
+      "warehouse": 5.6654,
+      "sorted_parquet": 34.1383
+    },
+    {
+      "round": 9,
+      "case": 2,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 6.8094,
+      "warehouse": 5.6349,
+      "sorted_parquet": 31.7402,
+      "hive_glob": 83.8625
+    },
+    {
+      "round": 9,
+      "case": 3,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 8.1133,
+      "sorted_parquet": 33.8628,
+      "hive_glob": 71.7675,
+      "direct": 13.6193
+    },
+    {
+      "round": 9,
+      "case": 4,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 27.339,
+      "hive_glob": 84.2549,
+      "direct": 5.558,
+      "warehouse": 5.6806
+    },
+    {
+      "round": 9,
+      "case": 5,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 50.1502,
+      "direct": 5.33,
+      "warehouse": 4.6969,
+      "sorted_parquet": 21.8588
+    },
+    {
+      "round": 9,
+      "case": 6,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 6.3395,
+      "warehouse": 4.9095,
+      "sorted_parquet": 23.8427,
+      "hive_glob": 56.9336
+    },
+    {
+      "round": 9,
+      "case": 7,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.8621,
+      "sorted_parquet": 20.5558,
+      "hive_glob": 65.748,
+      "direct": 5.8989
+    },
+    {
+      "round": 9,
+      "case": 8,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 22.2966,
+      "hive_glob": 56.6811,
+      "direct": 5.3241,
+      "warehouse": 4.431
+    },
+    {
+      "round": 10,
+      "case": 0,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 58.1307,
+      "direct": 6.5748,
+      "warehouse": 4.4898,
+      "sorted_parquet": 25.8649
+    },
+    {
+      "round": 10,
+      "case": 1,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 6.0095,
+      "warehouse": 5.0942,
+      "sorted_parquet": 26.0404,
+      "hive_glob": 54.4005
+    },
+    {
+      "round": 10,
+      "case": 2,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 5.8063,
+      "sorted_parquet": 25.5176,
+      "hive_glob": 65.1292,
+      "direct": 5.6434
+    },
+    {
+      "round": 10,
+      "case": 3,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 20.3319,
+      "hive_glob": 67.0046,
+      "direct": 7.4427,
+      "warehouse": 6.3686
+    },
+    {
+      "round": 10,
+      "case": 4,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 70.4529,
+      "direct": 5.2461,
+      "warehouse": 3.8973,
+      "sorted_parquet": 25.2002
+    },
+    {
+      "round": 10,
+      "case": 5,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 7.4708,
+      "warehouse": 4.7215,
+      "sorted_parquet": 27.8702,
+      "hive_glob": 81.6858
+    },
+    {
+      "round": 10,
+      "case": 6,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 8.5523,
+      "sorted_parquet": 28.5891,
+      "hive_glob": 71.8154,
+      "direct": 7.505
+    },
+    {
+      "round": 10,
+      "case": 7,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 27.6213,
+      "hive_glob": 45.9552,
+      "direct": 4.3978,
+      "warehouse": 4.4523
+    },
+    {
+      "round": 10,
+      "case": 8,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 55.0631,
+      "direct": 4.172,
+      "warehouse": 4.0006,
+      "sorted_parquet": 19.8469
+    },
+    {
+      "round": 11,
+      "case": 0,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 5.6332,
+      "warehouse": 6.6466,
+      "sorted_parquet": 22.1654,
+      "hive_glob": 72.1747
+    },
+    {
+      "round": 11,
+      "case": 1,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.5497,
+      "sorted_parquet": 25.4405,
+      "hive_glob": 62.031,
+      "direct": 6.3916
+    },
+    {
+      "round": 11,
+      "case": 2,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 26.5203,
+      "hive_glob": 63.6172,
+      "direct": 6.7775,
+      "warehouse": 4.6707
+    },
+    {
+      "round": 11,
+      "case": 3,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 51.5621,
+      "direct": 6.5932,
+      "warehouse": 4.7521,
+      "sorted_parquet": 19.034
+    },
+    {
+      "round": 11,
+      "case": 4,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 4.121,
+      "warehouse": 3.1495,
+      "sorted_parquet": 18.5479,
+      "hive_glob": 51.4818
+    },
+    {
+      "round": 11,
+      "case": 5,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 4.6649,
+      "sorted_parquet": 21.6414,
+      "hive_glob": 51.3271,
+      "direct": 3.8303
+    },
+    {
+      "round": 11,
+      "case": 6,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 18.1133,
+      "hive_glob": 45.0108,
+      "direct": 5.6952,
+      "warehouse": 4.7263
+    },
+    {
+      "round": 11,
+      "case": 7,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 40.7034,
+      "direct": 3.4508,
+      "warehouse": 3.7909,
+      "sorted_parquet": 16.5474
+    },
+    {
+      "round": 11,
+      "case": 8,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 4.763,
+      "warehouse": 2.9775,
+      "sorted_parquet": 24.8263,
+      "hive_glob": 51.1274
+    },
+    {
+      "round": 12,
+      "case": 0,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 5.1504,
+      "sorted_parquet": 20.7488,
+      "hive_glob": 49.3425,
+      "direct": 6.2098
+    },
+    {
+      "round": 12,
+      "case": 1,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 20.8397,
+      "hive_glob": 47.6981,
+      "direct": 5.4719,
+      "warehouse": 3.6346
+    },
+    {
+      "round": 12,
+      "case": 2,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 46.8979,
+      "direct": 4.3716,
+      "warehouse": 3.3467,
+      "sorted_parquet": 17.3573
+    },
+    {
+      "round": 12,
+      "case": 3,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 4.8764,
+      "warehouse": 4.1214,
+      "sorted_parquet": 18.4472,
+      "hive_glob": 38.9904
+    },
+    {
+      "round": 12,
+      "case": 4,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 2.642,
+      "sorted_parquet": 14.8397,
+      "hive_glob": 34.505,
+      "direct": 4.7709
+    },
+    {
+      "round": 12,
+      "case": 5,
+      "order": [
+        "sorted_parquet",
+        "hive_glob",
+        "direct",
+        "warehouse"
+      ],
+      "sorted_parquet": 16.5553,
+      "hive_glob": 35.7241,
+      "direct": 4.3437,
+      "warehouse": 3.9864
+    },
+    {
+      "round": 12,
+      "case": 6,
+      "order": [
+        "hive_glob",
+        "direct",
+        "warehouse",
+        "sorted_parquet"
+      ],
+      "hive_glob": 43.7104,
+      "direct": 4.6644,
+      "warehouse": 3.9272,
+      "sorted_parquet": 17.1877
+    },
+    {
+      "round": 12,
+      "case": 7,
+      "order": [
+        "direct",
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob"
+      ],
+      "direct": 3.7701,
+      "warehouse": 3.4063,
+      "sorted_parquet": 17.2603,
+      "hive_glob": 34.159
+    },
+    {
+      "round": 12,
+      "case": 8,
+      "order": [
+        "warehouse",
+        "sorted_parquet",
+        "hive_glob",
+        "direct"
+      ],
+      "warehouse": 3.1101,
+      "sorted_parquet": 15.6566,
+      "hive_glob": 34.7719,
+      "direct": 3.9057
+    }
+  ]
+}

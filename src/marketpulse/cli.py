@@ -85,6 +85,12 @@ def build_parser() -> argparse.ArgumentParser:
     daily.add_argument("--root", type=Path, default=Path("data/batch"))
     daily.add_argument("--fixture-dir", type=Path)
     daily.add_argument("--dry-run", action="store_true")
+    chart = commands.add_parser("chart-parquet", help="read chart rows from a Parquet export")
+    chart.add_argument("--parquet-root", type=Path, required=True)
+    chart.add_argument("--symbol", choices=[symbol.value for symbol in MarketSymbol], required=True)
+    chart.add_argument("--date", type=_plan_date, required=True)
+    chart.add_argument("--start-hour", type=int, choices=range(24), default=0)
+    chart.add_argument("--end-hour", type=int, choices=range(1, 25), default=24)
     fixture = commands.add_parser("make-fixture", help="write tiny synthetic offline archives")
     fixture.add_argument("--output-dir", type=Path, default=Path("data/fixture"))
     fixture.add_argument("--date", type=date.fromisoformat, default=date(2024, 1, 1))
@@ -217,6 +223,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
         except (ValueError, OSError, RuntimeError) as exc:
             parser.error(str(exc))
+        return 0
+
+    if arguments.command == "chart-parquet":
+        import duckdb
+
+        from marketpulse.analysis.snapshot_chart import chart_partition, query_chart
+
+        if arguments.start_hour >= arguments.end_hour:
+            parser.error("start hour must be before end hour")
+        symbol = MarketSymbol(arguments.symbol)
+        partition = chart_partition(arguments.parquet_root, symbol, arguments.date)
+        if not partition.is_file():
+            parser.error("no exported partition for that symbol and UTC date")
+        try:
+            with duckdb.connect() as connection:
+                connection.execute("SET TimeZone = 'UTC'")
+                chart = query_chart(
+                    connection,
+                    str(partition),
+                    symbol.value,
+                    arguments.date,
+                    arguments.start_hour,
+                    arguments.end_hour,
+                )
+        except duckdb.Error as exc:
+            parser.error(str(exc))
+        print(json.dumps(chart.to_pylist(), default=str, allow_nan=False))
         return 0
 
     if arguments.command == "doctor":

@@ -20,3 +20,27 @@ Parquet can prune symbol/day partitions while the CSV must parse the full file.
 It does not isolate the benefit of Parquet from the benefit of partitioning. It
 excludes cold OS caches, ingest, conversion, dashboard and network time. The
 fixture is synthetic and separate from the verified 4,320-row public-source run.
+
+## Direct Parquet chart reads
+
+`uv run --locked python scripts/bench_chart_routes.py --output chart-routes.json`
+compares the `chart-parquet` query with Hive globbing, sorted flat Parquet
+with 2,048-row row-group targets, and a persisted DuckDB warehouse table.
+Identical inputs cover three symbols and 90 UTC days, with 388,800 synthetic
+minute rows and 270 partitions. Nine symbol/hour-window cases run in rotated
+order over 12 measured warm rounds after one warm-up round. All 108 paired
+comparisons match the oracle exactly. Timing includes DuckDB execution and
+Arrow materialization within a shared connection.
+
+| Windows, DuckDB 1.5.5, one thread | Median | p95 |
+| --- | ---: | ---: |
+| Hive glob | 60.75 ms | 94.23 ms |
+| Sorted single Parquet file | 24.43 ms | 37.04 ms |
+| Direct Parquet file | 6.16 ms | 9.17 ms |
+| DuckDB warehouse table | 4.70 ms | 8.21 ms |
+
+Direct file reads took 89.87% less median time than Hive globbing and
+74.80% less than sorted flat Parquet. The DuckDB warehouse was faster.
+The [raw timings](chart-route-benchmark-2026-12-09.json) cover an unchanged
+query shape. They exclude CLI start-up, input generation, ingestion, export
+and cold OS cache effects.

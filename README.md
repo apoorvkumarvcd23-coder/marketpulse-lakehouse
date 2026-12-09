@@ -271,3 +271,16 @@ docker compose down
 The named `postgres-data` volume survives `docker compose down`. PostgreSQL now
 receives its password from the private `.env` file; Compose stops with a useful
 message if that required value is missing.
+
+### Read chart data from a Parquet export
+
+Use an immutable published export's `parquet` directory:
+
+```sh
+uv run marketpulse chart-parquet --parquet-root data/batch/runs/RUN_ID/parquet \
+  --symbol BTCUSDT --date 2024-01-01 --start-hour 6 --end-hour 12
+```
+
+The command reads the exact symbol/date file and returns a JSON array with
+UTC timestamps. The daily dashboard continues to use its DuckDB warehouse.
+See the [route benchmark](docs/QUERY_FORMAT_BENCHMARK.md#direct-parquet-chart-reads).
